@@ -1,15 +1,44 @@
 ---
-const currentYear = new Date().getFullYear();
+import { EMAIL, GITHUB, LINKEDIN, waLink } from "../constants/contact";
+import Icon from "./Icon.astro";
+
+const year = new Date().getFullYear();
+const social = [
+  { href: waLink(), label: "WhatsApp", icon: "whatsapp" as const },
+  { href: `mailto:${EMAIL}`, label: "Email", icon: "mail" as const },
+  { href: LINKEDIN, label: "LinkedIn", icon: "linkedin" as const },
+  { href: GITHUB, label: "GitHub", icon: "github" as const },
+];
 ---
 
-<footer
-  class="relative flex justify-center items-center h-[400px] bg-[url('/images/footer-bg.svg')] bg-cover bg-center"
->
-  <div class="relative flex flex-col gap-4 text-white">
-    <span class="text-xs">
-      Copyright © {currentYear}
-      <span class="font-extrabold">justdarian</span>. Todos los derechos
-      reservados.
-    </span>
+<footer class="bg-ink">
+  <div class="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-12 md:flex-row md:items-center md:justify-between md:px-10">
+    <div class="flex flex-col gap-3">
+      <img src="/logo.png" alt="justdarian" width="274" height="77" loading="lazy" class="w-32" />
+      <p class="text-sm text-white/55">Diseño y desarrollo web a medida. Argentina y remoto.</p>
+    </div>
+
+    <ul class="flex items-center gap-2">
+      {
+        social.map((s) => (
+          <li>
+            <a
+              href={s.href}
+              target={s.href.startsWith("http") ? "_blank" : undefined}
+              rel="noopener noreferrer"
+              aria-label={s.label}
+              class="grid size-11 place-items-center rounded-full bg-ink-2 text-white/80 transition-colors hover:bg-pink hover:text-ink"
+            >
+              <Icon name={s.icon} class="size-5" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="border-t border-white/10">
+    <p class="mx-auto max-w-7xl px-5 py-5 text-xs text-white/45 md:px-10">
+      © {year} justdarian. Todos los derechos reservados.
+    </p>
   </div>
 </footer>

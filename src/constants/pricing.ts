@@ -1,112 +1,124 @@
-export const pricing = [
+export type PlanGroup = "web" | "tienda" | "medida";
+
+export interface Plan {
+  id: string;
+  group: PlanGroup;
+  title: string;
+  /** Nombre corto para el selector. */
+  short: string;
+  description: string;
+  bestSeller: boolean;
+  /** Precio "desde" en pesos. Sin precio = se cotiza. */
+  priceArs?: number;
+  delivery: string;
+  features: string[];
+}
+
+export const planGroups: { id: PlanGroup; label: string }[] = [
+  { id: "web", label: "Webs" },
+  { id: "tienda", label: "Tiendas online" },
+  { id: "medida", label: "A medida" },
+];
+
+export const pricing: Plan[] = [
   {
+    id: "landing",
+    group: "web",
     title: "Landing Page",
+    short: "Landing Page",
     description: "Para lanzamientos y campañas",
     bestSeller: false,
-    price: 280,
     priceArs: 390000,
-    // salePrice: null,
+    delivery: "1-2 semanas",
     features: [
-      "Dominio .com.ar incluido",
-      "Hosting incluido",
       "Diseño responsive",
       "Optimización SEO",
-      "Email info@tumarca.com",
       "1 página",
-      "Entrega en 1-2 semanas",
     ],
   },
   {
+    id: "corporativa",
+    group: "web",
     title: "Web Corporativa",
-    bestSeller: true,
-    price: 470,
-    priceArs: 590000,
-    // salePrice: null,
+    short: "Web Corporativa",
     description: "Para empresas y profesionales",
+    bestSeller: true,
+    priceArs: 590000,
+    delivery: "2-3 semanas",
     features: [
-      "Dominio .com.ar incluido",
-      "Hosting incluido",
       "Diseño responsive",
       "Optimización SEO",
-      "Email info@tumarca.com",
-      "Hasta 5 páginas (Sobre mi, Servicios, Proyectos, Contacto)",
-      "Entrega en 2-3 semanas",
+      "Hasta 5 páginas (Sobre mí, Servicios, Proyectos, Contacto)",
     ],
   },
   {
-    title: "Personalizado",
-    price: undefined,
-    salePrice: undefined,
+    id: "tiendanube",
+    group: "tienda",
+    title: "Tienda Online con Tiendanube",
+    short: "Tiendanube",
+    description:
+      "Tu tienda profesional en la plataforma líder de Latam. Solución rápida y completa.",
     bestSeller: false,
-    description: "Apps y sistemas complejos",
+    priceArs: 300000,
+    delivery: "1-2 semanas",
+    features: [
+      "Plataforma Tiendanube (SaaS)",
+      "Diseño responsive",
+      "Medios de pago y envío básicos configurados",
+      "Carga inicial de hasta 20 productos",
+      "Integración con Mercado Pago y pasarelas",
+      "Capacitación de uso del panel",
+    ],
+  },
+  {
+    id: "empretienda",
+    group: "tienda",
+    title: "Tienda Online con Empretienda",
+    short: "Empretienda",
+    description:
+      "La opción más económica y simple para lanzar tu tienda. Ideal para emprendedores que recién arrancan.",
+    bestSeller: false,
+    priceArs: 300000,
+    delivery: "1-2 semanas",
+    features: [
+      "Plataforma Empretienda (SaaS)",
+      "Diseño responsive",
+      "Medios de pago y envío básicos configurados",
+      "Carga inicial de hasta 20 productos",
+      "Capacitación de uso del panel",
+    ],
+  },
+  {
+    id: "woocommerce",
+    group: "tienda",
+    title: "E-commerce WordPress + WooCommerce",
+    short: "WooCommerce",
+    description:
+      "Tienda online completa con control total, SEO avanzado y escalabilidad ilimitada.",
+    bestSeller: true,
+    priceArs: 920000,
+    delivery: "3-4 semanas",
+    features: [
+      "Diseño responsive y a medida",
+      "Optimización SEO avanzada",
+      "Catálogo, carrito y pasarela de pagos",
+      "Panel de administración avanzado",
+      "WordPress (open source): es 100% tuyo",
+    ],
+  },
+  {
+    id: "personalizado",
+    group: "medida",
+    title: "Sistema Personalizado",
+    short: "Apps y sistemas",
+    description: "Apps y sistemas complejos, pensados para tu operación.",
+    bestSeller: false,
+    delivery: "Según alcance",
     features: [
       "Aplicaciones web complejas",
       "Sistemas de gestión",
       "Automatizaciones",
       "Integraciones API",
-      "Tiempo según alcance",
-    ],
-  },
-  {
-    title: "E-commerce WordPress + WooCommerce",
-    price: 760,
-    priceArs: 920000,
-    // salePrice: null,
-    bestSeller: false,
-    description:
-      "Tienda online completa con control total, SEO avanzado y escalabilidad ilimitada.",
-    features: [
-      "Dominio .com.ar incluido",
-      "Hosting incluido",
-      "Diseño responsive y a medida",
-      "Optimización SEO avanzada",
-      "Email info@tumarca.com",
-      "Catálogo de productos",
-      "Carrito de compras",
-      "Pasarela de pagos",
-      "Panel de administración avanzado",
-      "Entrega en 3-4 semanas",
-      "Desarrollo en Wordpress (Open Source)",
-    ],
-  },
-
-  {
-    title: "Tienda Online con Tiendanube",
-    price: 280,
-    priceArs: 300000,
-    // salePrice: null,
-    bestSeller: true,
-    description:
-      "Tu tienda profesional en la plataforma líder de Latam. Solución rápida y completa.",
-    features: [
-      "Dominio .com.ar incluido",
-      "Plataforma Tiendanube (SaaS)",
-      "Diseño responsive",
-      "Configuración de Medios de Pago y Envío básicos",
-      "Carga inicial de Catálogo de Productos (Hasta 20 productos)",
-      "Integración con Mercado Pago y Pasarelas",
-      "Capacitación de uso del panel",
-      "Entrega en 1-2 semanas",
-      "Panel de administración básico y amigable",
-    ],
-  },
-  {
-    title: "Tienda Online con Empretienda",
-    price: 280,
-    priceArs: 300000,
-    // salePrice: null,
-    bestSeller: false,
-    description:
-      "La opción más económica y simple para lanzar tu tienda. Ideal para emprendedores iniciales.",
-    features: [
-      "Dominio .com.ar incluido",
-      "Plataforma Empretienda (SaaS)",
-      "Diseño responsive",
-      "Configuración de Medios de Pago y Envío básicos",
-      "Carga inicial de Catálogo de Productos (Hasta 20 productos)",
-      "Capacitación de uso del panel",
-      "Entrega en 1-2 semanas",
-      "Panel de administración básico y amigable",
     ],
   },
 ];

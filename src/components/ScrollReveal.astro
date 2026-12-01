@@ -1,47 +1,20 @@
----
-// Reemplaza AOS: sin CDN, sin CSS externo, ~1kb.
-// Uso: <div data-reveal> | data-reveal="left|right|zoom" | data-reveal-delay="200"
----
-
 <script>
-  function initReveal() {
-    const targets = document.querySelectorAll<HTMLElement>("[data-reveal]");
-    if (!targets.length) return;
+  // Reveal liviano: lo que ya está en pantalla se muestra al toque.
+  const targets = document.querySelectorAll<HTMLElement>("[data-reveal]");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    // Sin IntersectionObserver o con motion reducido, mostrar todo de una.
-    if (reduced || !("IntersectionObserver" in window)) {
-      targets.forEach((el) => el.classList.add("is-revealed"));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
+  if (reduced || !("IntersectionObserver" in window)) {
+    targets.forEach((el) => el.classList.add("is-revealed"));
+  } else {
+    const io = new IntersectionObserver(
+      (entries) =>
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          const el = entry.target as HTMLElement;
-          const delay = el.dataset.revealDelay;
-          if (delay) el.style.setProperty("--reveal-delay", `${delay}ms`);
-          el.classList.add("is-revealed");
-          observer.unobserve(el);
-        });
-      },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.1 },
+          entry.target.classList.add("is-revealed");
+          io.unobserve(entry.target);
+        }),
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
     );
-
-    targets.forEach((el) => {
-      // Lo que ya está en pantalla al cargar no debe esperar al scroll.
-      if (el.getBoundingClientRect().top < window.innerHeight) {
-        const delay = el.dataset.revealDelay;
-        if (delay) el.style.setProperty("--reveal-delay", `${delay}ms`);
-        el.classList.add("is-revealed");
-        return;
-      }
-      observer.observe(el);
-    });
+    targets.forEach((el) => io.observe(el));
   }
-
-  initReveal();
-  document.addEventListener("astro:after-swap", initReveal);
 </script>

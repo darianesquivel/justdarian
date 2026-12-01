@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T01:48:00+00:00",
+  "title": "Design System: justdarian",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Counter Ink",
+        "canonical": "oklch(24.4% 0.006 0.6)",
+        "tonalRamp": [
+          "#0e0a0b",
+          "#282425",
+          "#454142",
+          "#656061",
+          "#868182",
+          "#a9a3a5",
+          "#cdc7c9",
+          "#f2edee"
+        ]
+      },
+      "pink": {
+        "role": "primary",
+        "displayName": "Receipt Pink",
+        "canonical": "oklch(84.1% 0.082 355.4)",
+        "tonalRamp": [
+          "#21000d",
+          "#420f27",
+          "#632d44",
+          "#864d63",
+          "#aa6d84",
+          "#cf90a7",
+          "#f5b3cb",
+          "#ffd8f1"
+        ]
+      },
+      "pink-deep": {
+        "role": "secondary",
+        "displayName": "Pressed Pink",
+        "canonical": "oklch(78.8% 0.110 355.3)",
+        "tonalRamp": [
+          "#27000d",
+          "#490027",
+          "#6c2345",
+          "#904464",
+          "#b56585",
+          "#db87a8",
+          "#ffabcc",
+          "#ffd0f2"
+        ]
+      },
+      "pink-soft": {
+        "role": "secondary",
+        "displayName": "Ticket Paper",
+        "canonical": "oklch(91.1% 0.044 354.9)",
+        "tonalRamp": [
+          "#19030c",
+          "#361c26",
+          "#553843",
+          "#765762",
+          "#997884",
+          "#bd9aa6",
+          "#e2becb",
+          "#ffe3f0"
+        ]
+      },
+      "whatsapp-green": {
+        "role": "tertiary",
+        "displayName": "WhatsApp Green",
+        "canonical": "oklch(76.1% 0.201 149.7)",
+        "tonalRamp": [
+          "#001500",
+          "#003300",
+          "#00521a",
+          "#1f733a",
+          "#46965a",
+          "#6aba7c",
+          "#8edf9f",
+          "#b3ffc3"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink Raised",
+        "canonical": "oklch(28.3% 0.008 3.9)",
+        "tonalRamp": [
+          "#0e0a0b",
+          "#282425",
+          "#464041",
+          "#655f61",
+          "#878082",
+          "#a9a3a4",
+          "#cec7c8",
+          "#f3ecee"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink Lifted",
+        "canonical": "oklch(33.2% 0.009 6.1)",
+        "tonalRamp": [
+          "#0e0a0b",
+          "#292324",
+          "#464041",
+          "#665f60",
+          "#878081",
+          "#aaa3a4",
+          "#cec7c8",
+          "#f4eced"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Blush Paper",
+        "canonical": "oklch(97.7% 0.013 353.1)",
+        "tonalRamp": [
+          "#10090c",
+          "#2a2326",
+          "#483f42",
+          "#685e62",
+          "#897f83",
+          "#aca2a6",
+          "#d0c6ca",
+          "#f6ebef"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero H1 only; rotating word in pink."
+      },
+      "display-closing": {
+        "displayName": "Display Closing",
+        "purpose": "Closing CTA question; largest type on the page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Every section H2."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Service, step, ticket and why-me item names; 1.5rem to 1.875rem at md."
+      },
+      "body-lead": {
+        "displayName": "Body Lead",
+        "purpose": "Paragraph beside each headline; 1.125rem to 1.25rem."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Answers and descriptions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Plan group names, chips; nav uses weight 500."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Ticket prices and quote numbers, tabular."
+      }
+    },
+    "shadows": [
+      {
+        "name": "pink-glow",
+        "value": "0 10px 30px -12px rgb(247 181 205 / 0.55)",
+        "purpose": "Under the pink button; hover 0 16px 36px -14px rgb(247 181 205 / 0.7)."
+      },
+      {
+        "name": "ink-drop",
+        "value": "0 12px 30px -14px rgb(35 31 32 / 0.6)",
+        "purpose": "Under the ink button on pink fields and the ticket."
+      },
+      {
+        "name": "float",
+        "value": "0 24px 50px -20px rgb(0 0 0 / 0.7)",
+        "purpose": "Hero ticket stub overlapping the avatar disc."
+      },
+      {
+        "name": "fab",
+        "value": "0 12px 30px -8px rgb(0 0 0 / 0.5)",
+        "purpose": "Floating WhatsApp button."
+      },
+      {
+        "name": "header-hairline",
+        "value": "0 1px 0 rgb(255 255 255 / 0.06)",
+        "purpose": "Scrolled header bottom edge, with 10px backdrop blur on 92% ink."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Single system easing: button lift, reveal, ticket print, avatar rise, rotator."
+      },
+      {
+        "name": "button-lift",
+        "value": "translateY(-2px) over 0.35s; active translateY(1px) scale(0.98)",
+        "purpose": "Filled button hover and press."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity 0 to 1, translateY 28px to 0, 0.9s ease-out-expo, stagger via --reveal-delay",
+        "purpose": "Scroll reveal on list items and secondary CTAs."
+      },
+      {
+        "name": "ticket-print",
+        "value": "0.7s ease-out-expo; clip-path inset(0 0 100% 0 round 18px) to inset(0), translateY(-14px) to 0",
+        "purpose": "Ticket reprint when the selected plan changes."
+      },
+      {
+        "name": "disclosure",
+        "value": "grid-template-rows 0fr to 1fr, 0.3-0.35s",
+        "purpose": "FAQ answers and mobile menu."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "durations 0.01ms; reveals visible; rotator stops",
+        "purpose": "prefers-reduced-motion handling."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Pink Button",
+      "kind": "button",
+      "refersTo": "button-pink",
+      "description": "Primary action on ink: WhatsApp CTAs.",
+      "html": "<div class=\"ds-stage-ink\"><a class=\"ds-btn-pink\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z\"/></svg>Contame tu proyecto</a></div>",
+      "css": ".ds-stage-ink{background:#231f20;padding:32px;}.ds-btn-pink{display:inline-flex;align-items:center;justify-content:center;gap:0.6rem;border:0;border-radius:999px;padding:0.95rem 1.6rem;font-family:var(--font-sans,'Stack Sans',system-ui,sans-serif);font-weight:700;font-size:1rem;line-height:1;white-space:nowrap;cursor:pointer;text-decoration:none;transition:transform .35s cubic-bezier(0.16, 1, 0.3, 1),background-color .25s ease,color .25s ease,box-shadow .35s cubic-bezier(0.16, 1, 0.3, 1);background:#f7b5cd;color:#231f20;box-shadow:0 10px 30px -12px rgb(247 181 205 / .55);} .ds-btn-pink:hover{background:#f29cbd;transform:translateY(-2px);box-shadow:0 16px 36px -14px rgb(247 181 205 / .7);} .ds-btn-pink:active{transform:translateY(1px) scale(.98);} .ds-btn-pink:focus-visible{outline:2px solid #f7b5cd;outline-offset:3px;}"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Primary action on pink fields and inside the ticket.",
+      "html": "<div class=\"ds-stage-pink\"><a class=\"ds-btn-ink\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z\"/></svg>Escribime por WhatsApp</a></div>",
+      "css": ".ds-stage-pink{background:#f7b5cd;padding:32px;}.ds-btn-ink{display:inline-flex;align-items:center;justify-content:center;gap:0.6rem;border:0;border-radius:999px;padding:0.95rem 1.6rem;font-family:var(--font-sans,'Stack Sans',system-ui,sans-serif);font-weight:700;font-size:1rem;line-height:1;white-space:nowrap;cursor:pointer;text-decoration:none;transition:transform .35s cubic-bezier(0.16, 1, 0.3, 1),background-color .25s ease,color .25s ease,box-shadow .35s cubic-bezier(0.16, 1, 0.3, 1);background:#231f20;color:#f7b5cd;box-shadow:0 12px 30px -14px rgb(35 31 32 / .6);} .ds-btn-ink:hover{background:#000;transform:translateY(-2px);} .ds-btn-ink:active{transform:translateY(1px) scale(.98);} .ds-btn-ink:focus-visible{outline:2px solid #231f20;outline-offset:3px;}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action on ink; ring turns pink on hover.",
+      "html": "<div class=\"ds-stage-ink2\"><a class=\"ds-btn-ghost\" href=\"#\">Armá tu presupuesto <svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a></div>",
+      "css": ".ds-stage-ink2{background:#231f20;padding:32px;}.ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:0.6rem;border:0;border-radius:999px;padding:0.95rem 1.6rem;font-family:var(--font-sans,'Stack Sans',system-ui,sans-serif);font-weight:700;font-size:1rem;line-height:1;white-space:nowrap;cursor:pointer;text-decoration:none;transition:transform .35s cubic-bezier(0.16, 1, 0.3, 1),background-color .25s ease,color .25s ease,box-shadow .35s cubic-bezier(0.16, 1, 0.3, 1);background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgb(255 255 255 / .22);} .ds-btn-ghost:hover{color:#f7b5cd;box-shadow:inset 0 0 0 1.5px #f7b5cd;} .ds-btn-ghost:active{transform:translateY(1px) scale(.98);} .ds-btn-ghost:focus-visible{outline:2px solid #f7b5cd;outline-offset:3px;}"
+    },
+    {
+      "name": "Deliverable Chip",
+      "kind": "chip",
+      "refersTo": "chip-ink",
+      "description": "Ink pill on a pink field listing what is built.",
+      "html": "<ul class=\"ds-chips\"><li>Landing pages</li><li>Tiendas online</li><li>Sistemas a medida</li></ul>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:32px;background:#f7b5cd;} .ds-chips li{border-radius:999px;background:#231f20;color:#f7b5cd;padding:8px 16px;font-family:'Stack Sans',system-ui,sans-serif;font-size:.875rem;font-weight:700;}"
+    },
+    {
+      "name": "Plan Option",
+      "kind": "input",
+      "refersTo": "plan-option",
+      "description": "Radio choice in the quote builder; selected option fills pink.",
+      "html": "<div class=\"ds-plans\"><label class=\"ds-plan\"><input type=\"radio\" name=\"ds-plan\"><span class=\"ds-plan-text\"><b>Landing Page</b><small>desde ARS 390.000</small></span><span class=\"ds-radio\"><i></i></span></label><label class=\"ds-plan\"><input type=\"radio\" name=\"ds-plan\" checked><span class=\"ds-plan-text\"><b>Web Corporativa <em>Más elegido</em></b><small>desde ARS 590.000</small></span><span class=\"ds-radio\"><i></i></span></label></div>",
+      "css": ".ds-plans{display:grid;gap:10px;padding:24px;background:#231f20;font-family:'Stack Sans',system-ui,sans-serif;} .ds-plan{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;border-radius:16px;background:#2d2829;color:#fff;padding:16px 20px;transition:background-color .2s;} .ds-plan:hover{background:#3a3435;} .ds-plan input{position:absolute;opacity:0;width:1px;height:1px;} .ds-plan-text{display:flex;flex-direction:column;} .ds-plan-text b{display:flex;align-items:center;gap:8px;} .ds-plan-text em{font-style:normal;border-radius:999px;background:rgb(247 181 205 / .15);color:#f7b5cd;padding:2px 8px;font-size:.7rem;} .ds-plan-text small{margin-top:2px;font-size:.875rem;color:rgb(255 255 255 / .55);font-variant-numeric:tabular-nums;} .ds-radio{display:grid;place-items:center;width:24px;height:24px;border-radius:999px;border:2px solid rgb(255 255 255 / .25);} .ds-radio i{width:10px;height:10px;border-radius:999px;background:#231f20;scale:0;transition:scale .2s;} .ds-plan:has(input:checked){background:#f7b5cd;color:#231f20;} .ds-plan:has(input:checked) small{color:rgb(35 31 32 / .65);} .ds-plan:has(input:checked) em{background:#231f20;} .ds-plan:has(input:checked) .ds-radio{border-color:#231f20;} .ds-plan:has(input:checked) .ds-radio i{scale:1;} .ds-plan:has(input:focus-visible){outline:2px solid #f7b5cd;outline-offset:3px;}"
+    },
+    {
+      "name": "Ticket",
+      "kind": "custom",
+      "refersTo": "ticket",
+      "description": "Signature quote ticket: pink-soft paper, notches at the dashed perforation, tabular price, print-in animation.",
+      "html": "<div class=\"ds-stage-t\"><article class=\"ds-ticket\"><h3>Web Corporativa</h3><p class=\"ds-t-desc\">Hasta 5 páginas para presentar tu negocio.</p><dl><div><dt>Entrega</dt><dd>2–3 semanas</dd></div><div><dt>Forma de pago</dt><dd>50% + 50%</dd></div></dl><ul><li><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Diseño responsive y SEO</li><li><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>12 meses de soporte técnico</li></ul><hr><div class=\"ds-t-price\"><span>desde</span><strong><small>ARS</small>590.000</strong></div><a class=\"ds-t-btn\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z\"/></svg>Pedir este presupuesto</a><p class=\"ds-t-no\">justdarian · Presupuesto N.º 002</p></article></div>",
+      "css": ".ds-stage-t{background:#231f20;padding:32px;} .ds-ticket{--notch:11px;--cut:calc(100% - 200px);max-width:380px;background:#fbd6e3;color:#231f20;border-radius:18px;padding:32px;font-family:'Stack Sans',system-ui,sans-serif;-webkit-mask:radial-gradient(circle var(--notch) at 0 var(--cut),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--notch) at 100% var(--cut),#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle var(--notch) at 0 var(--cut),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--notch) at 100% var(--cut),#0000 98%,#000) right/51% 100% no-repeat;animation:ds-print .7s cubic-bezier(0.16, 1, 0.3, 1);} .ds-ticket h3{margin:0;font-size:1.875rem;font-weight:800;letter-spacing:-.025em;line-height:1.2;} .ds-t-desc{margin:8px 0 0;color:rgb(35 31 32 / .7);} .ds-ticket dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:20px 0 0;padding:16px;border-radius:12px;background:rgb(255 255 255 / .45);font-size:.875rem;font-variant-numeric:tabular-nums;} .ds-ticket dt{color:rgb(35 31 32 / .6);} .ds-ticket dd{margin:2px 0 0;font-weight:700;} .ds-ticket ul{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:.95rem;} .ds-ticket li{display:flex;gap:12px;align-items:flex-start;} .ds-ticket hr{border:0;height:2px;margin:28px 0 20px;background-image:linear-gradient(90deg,rgb(35 31 32 / .28) 50%,transparent 50%);background-size:10px 2px;} .ds-t-price{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;} .ds-t-price span{font-size:.875rem;color:rgb(35 31 32 / .6);} .ds-t-price strong{font-size:3rem;font-weight:800;letter-spacing:-.025em;line-height:1;font-variant-numeric:tabular-nums;} .ds-t-price small{font-size:1.25rem;vertical-align:top;margin-right:4px;} .ds-t-btn{display:inline-flex;align-items:center;justify-content:center;gap:0.6rem;border:0;border-radius:999px;padding:0.95rem 1.6rem;font-family:var(--font-sans,'Stack Sans',system-ui,sans-serif);font-weight:700;font-size:1rem;line-height:1;white-space:nowrap;cursor:pointer;text-decoration:none;transition:transform .35s cubic-bezier(0.16, 1, 0.3, 1),background-color .25s ease,color .25s ease,box-shadow .35s cubic-bezier(0.16, 1, 0.3, 1);width:100%;box-sizing:border-box;margin-top:24px;font-size:1.125rem;background:#231f20;color:#f7b5cd;box-shadow:0 12px 30px -14px rgb(35 31 32 / .6);} .ds-t-btn:hover{background:#000;transform:translateY(-2px);} .ds-t-btn:focus-visible{outline:2px solid #231f20;outline-offset:3px;} .ds-t-no{margin:16px 0 0;text-align:center;font-size:.75rem;color:rgb(35 31 32 / .55);font-variant-numeric:tabular-nums;} @keyframes ds-print{from{opacity:0;transform:translateY(-14px);clip-path:inset(0 0 100% 0 round 18px);}to{clip-path:inset(0 0 0 0 round 18px);}} @media (prefers-reduced-motion:reduce){.ds-ticket{animation:none;}}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Fixed header; scrolled state is 92% ink with 10px blur, links pink on hover, compact WhatsApp pill.",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-logo\">justdarian</span><nav><a href=\"#\">Servicios</a><a href=\"#\">Cómo trabajo</a><a href=\"#\">Precios</a><a href=\"#\">Preguntas</a></nav><a class=\"ds-nav-cta\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z\"/></svg>Escribime</a></header>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 40px;background:rgb(35 31 32 / .92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgb(255 255 255 / .06);font-family:'Stack Sans',system-ui,sans-serif;} .ds-logo{color:#fff;font-weight:800;letter-spacing:-.035em;font-size:1.25rem;} .ds-nav nav{display:flex;gap:32px;font-size:.875rem;font-weight:500;} .ds-nav nav a{color:rgb(255 255 255 / .75);text-decoration:none;transition:color .2s;} .ds-nav nav a:hover{color:#f7b5cd;} .ds-nav nav a:focus-visible{outline:2px solid #f7b5cd;outline-offset:3px;border-radius:6px;} .ds-nav-cta{display:inline-flex;align-items:center;justify-content:center;gap:0.6rem;border:0;border-radius:999px;padding:0.95rem 1.6rem;font-family:var(--font-sans,'Stack Sans',system-ui,sans-serif);font-weight:700;font-size:1rem;line-height:1;white-space:nowrap;cursor:pointer;text-decoration:none;transition:transform .35s cubic-bezier(0.16, 1, 0.3, 1),background-color .25s ease,color .25s ease,box-shadow .35s cubic-bezier(0.16, 1, 0.3, 1);padding:.625rem 1rem;font-size:.875rem;background:#f7b5cd;color:#231f20;box-shadow:0 10px 30px -12px rgb(247 181 205 / .55);} .ds-nav-cta:hover{background:#f29cbd;transform:translateY(-2px);} .ds-nav-cta svg{width:16px;height:16px;}"
+    },
+    {
+      "name": "FAQ Row",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Details/summary row between hairlines with a pink plus disc that rotates open.",
+      "html": "<div class=\"ds-faq\"><details class=\"ds-faq-item\"><summary><span>¿Qué incluye el precio?</span><span class=\"ds-faq-disc\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></span></summary><p>Diseño, desarrollo y 12 meses de soporte técnico.</p></details></div>",
+      "css": ".ds-faq{background:#231f20;color:#fff;padding:24px;font-family:'Stack Sans',system-ui,sans-serif;} .ds-faq-item{border-top:1px solid rgb(255 255 255 / .15);border-bottom:1px solid rgb(255 255 255 / .15);} .ds-faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;font-size:1.25rem;font-weight:700;letter-spacing:-.025em;cursor:pointer;list-style:none;} .ds-faq-item summary::-webkit-details-marker{display:none;} .ds-faq-item summary:hover span:first-child{color:#f7b5cd;} .ds-faq-item summary:focus-visible{outline:2px solid #f7b5cd;outline-offset:3px;border-radius:6px;} .ds-faq-disc{display:grid;place-items:center;width:36px;height:36px;flex-shrink:0;border-radius:999px;background:#3a3435;color:#f7b5cd;transition:transform .3s;} .ds-faq-item[open] .ds-faq-disc{transform:rotate(45deg);} .ds-faq-item p{margin:0;padding:0 48px 28px 0;line-height:1.625;color:rgb(255 255 255 / .7);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Printed Quote",
+    "overview": "The site behaves like a counter where a price gets printed for you, not a brochure you leaf through. Near-black ink is the ground; whole fields of brand pink break it into chapters; and one recurring object, a paper ticket with a perforated cut, notched edges and tabular figures, carries every number that matters (plan, price, delivery, payment split). Choosing a plan reprints that ticket.\n\nDensity is low and confident: one heavy headline per section, a short lead, then one structural device (a ruled grid, a numbered rail, a ticket). Type does the shouting; color does the zoning. Depth comes from tone steps inside the ink family and soft, colored glows under actions, never from glass or gradients. A memoji avatar of Darian (wave, laptop, heart, call poses) is the only illustration, and it sits next to the content as the person you are talking to.",
+    "keyCharacteristics": [
+      "Dark ink ground with full-bleed pink section fields; color changes the chapter, not ornaments within it.",
+      "Stack Sans at weight 800 with tight negative tracking for every headline.",
+      "The ticket: pink-soft paper, 18px corners, side notches masked out at the dashed perforation, tabular figures.",
+      "Pill-shaped actions; WhatsApp is always the primary action.",
+      "Motion is one easing (expo out) used for reveal, button lift and the ticket print."
+    ],
+    "rules": [
+      {
+        "name": "The Two Inks Rule",
+        "body": "Every surface is either ink-family or pink-family. On ink, text is white and accents are pink; on pink, text and accents are ink. Sections on pink carry the `on-pink` scope so selection and focus invert to ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Whole Field Rule",
+        "body": "Pink appears as entire sections, filled controls or the ticket, not as thin decorative strokes or gradients. No gradients anywhere.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Money Rule",
+        "body": "Every price, payment split, step number and quote number uses tabular figures. Money is always written \"desde ARS 390.000\" style, never a bare number.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Weight Shout Rule",
+        "body": "Headlines are 800 weight with negative tracking and balanced wrapping; there is no italic, no outline text and no second display face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Glow Follows Fill Rule",
+        "body": "A filled button's shadow takes the color of its fill. Only objects floating over other content (hero ticket stub, floating WhatsApp) get a dark drop. No hard offset shadows, no gray card shadows on resting content.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep every surface in the ink family or the pink family, and invert text and focus with the `on-pink` scope on pink fields.",
+      "**Do** set headlines in Stack Sans 800 at -0.035em and 0.98 line-height, sized with the display or headline clamps.",
+      "**Do** put prices, durations and payment splits on the ticket, in tabular figures, written as \"desde ARS\".",
+      "**Do** make WhatsApp the primary action in every section that has one; email is the ghost secondary.",
+      "**Do** use pills for every action and chip, and the expo-out easing `cubic-bezier(0.16, 1, 0.3, 1)` for movement.",
+      "**Do** use the memoji poses (wave, laptop, heart, call) as the only illustration.",
+      "**Do** honor reduced motion: reveals render visible, the rotator stops, transitions collapse."
+    ],
+    "donts": [
+      "**Don't** use gradients, glass panels (the scrolled header is the only blur), or confetti and seasonal decoration.",
+      "**Don't** wrap content in generic shadowed cards or icon-card grids; use ruled lists, the plan option or the ticket.",
+      "**Don't** use hard offset shadows or gray drop shadows on resting content; button shadows glow in the color of their fill.",
+      "**Don't** introduce a second typeface or a system display face for headlines.",
+      "**Don't** use WhatsApp green outside the floating WhatsApp button and the availability dot."
+    ]
+  }
+}

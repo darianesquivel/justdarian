@@ -1,45 +1,59 @@
 ---
-import SocialMedia from "./SocialMedia.astro";
+import { EMAIL, waLink } from "../constants/contact";
+import { xmas, xmasPercent } from "../constants/season";
+import Icon from "./Icon.astro";
 ---
 
-<section
-  id="contact"
-  class="flex flex-col bg-primary mb-20"
-  aria-labelledby="contact-heading"
->
-  <div
-    data-reveal
-    class="w-full flex flex-col justify-center items-center gap-10 motion-safe:animate-none text-white"
-  >
-    <h2
-      id="contact-heading"
-      class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center uppercase"
-    >
-      Contacto
-    </h2>
-    <p class="text-3xl text-center max-w-xl font-bold uppercase">
-      Charlémos sobre tu proyecto
-    </p>
-    <div
-      class="-rotate-3 bg-secondary rounded-2xl p-2 px-4 shadow-2xl shadow-primary transition-transform duration-300 hover:scale-105 motion-reduce:transform-none"
-    >
-      <p
-        class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-center uppercase"
-      >
-        ¡Escribime por acá!
+<section id="contacto" class="on-pink relative overflow-hidden bg-pink text-ink" aria-labelledby="contacto-heading">
+  <div class="mx-auto grid max-w-7xl items-end gap-10 px-5 pt-20 md:px-10 md:pt-28 lg:grid-cols-12">
+    <div class="pb-16 md:pb-24 lg:col-span-8">
+      <h2 id="contacto-heading" class="display text-[clamp(3rem,9vw,7.5rem)]">
+        ¿Arrancamos?
+      </h2>
+      <p class="mt-6 max-w-xl text-xl leading-relaxed text-ink/80">
+        Contame qué necesitás y armemos algo copado. Charlamos sin compromiso y te paso un
+        presupuesto a medida.
       </p>
+      {
+        xmas.active && (
+          <p class="xmas-only mt-4 flex max-w-xl items-center gap-2 text-lg font-extrabold">
+            <Icon name="gift" class="size-5 shrink-0" />
+            Aprovechá el {xmasPercent}% off navideño hasta el {xmas.untilLabel}.
+          </p>
+        )
+      }
+      <div data-reveal style="--reveal-delay:180ms" class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a href={waLink()} target="_blank" rel="noopener noreferrer" class="btn btn-ink text-lg">
+          <Icon name="whatsapp" class="size-5" />
+          Escribime por WhatsApp
+        </a>
+        <a href={`mailto:${EMAIL}`} class="btn btn-ghost-ink text-lg">
+          <Icon name="mail" class="size-5" />
+          {EMAIL}
+        </a>
+      </div>
     </div>
-    <div class="motion-safe:animate-bounce motion-reduce:animate-none">
-      <img
-        src="/images/backhand-index-pointing-down.svg"
-        alt=""
-        aria-hidden="true"
-      />
-    </div>
-    <div
-      class="flex-1 flex flex-col items-center justify-center gap-4 motion-safe:animate-none"
-    >
-      <SocialMedia />
-    </div>
+    <img
+      src="/images/avatar/call.webp"
+      alt=""
+      width="422"
+      height="422"
+      loading="lazy"
+      decoding="async"
+      class:list={["mx-auto -mb-1 w-64 self-end md:w-80 lg:col-span-4 lg:w-full lg:max-w-sm", xmas.active && "regular-only"]}
+    />
+    {
+      xmas.active && (
+        <img
+          src="/images/avatar/call-xmas.webp"
+          alt=""
+          width="296"
+          height="288"
+          loading="lazy"
+          decoding="async"
+          class="xmas-only mx-auto -mb-1 w-64 self-end md:w-80 lg:col-span-4 lg:w-full lg:max-w-sm"
+        />
+      )
+    }
   </div>
 </section>

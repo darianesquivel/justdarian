@@ -1,127 +1,53 @@
 ---
 import { whymecards } from "../constants/whyme-cards";
+import { xmas } from "../constants/season";
 ---
 
-<section
-  id="why-me"
-  class="bg-primary relative"
-  aria-labelledby="why-me-heading"
->
-  <div class="grid-bg opacity-50" aria-hidden="true"></div>
-
-  <div class="flex flex-col gap-10 overflow-hidden relative py-16 text-white">
-    <div class="flex justify-center text-center">
-      <h2
-        id="why-me-heading"
-        data-reveal
-        class="text-3xl sm:text-4xl md:text-5xl font-extrabold uppercase"
-      >
-        ¿Por qué trabajar conmigo?
-      </h2>
+<section id="por-que" class="bg-ink-2" aria-labelledby="por-que-heading">
+  <div class="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:px-10 md:py-28 lg:grid-cols-12 lg:gap-8">
+    <div class="lg:col-span-5">
+      <div class="lg:sticky lg:top-28">
+        <h2 id="por-que-heading" class="display text-[clamp(2.4rem,5.5vw,4.5rem)]">
+          Hablás directo con quien hace tu web.
+        </h2>
+        <p class="mt-6 max-w-md text-lg leading-relaxed text-white/70">
+          Sin intermediarios ni tickets de soporte: el que diseña, programa y publica tu sitio es
+          el mismo que te responde el WhatsApp.
+        </p>
+        <img
+          src="/images/avatar/heart.webp"
+          alt=""
+          width="422"
+          height="422"
+          loading="lazy"
+          decoding="async"
+          class:list={["mt-8 w-40 md:w-52", xmas.active && "regular-only"]}
+        />
+        {
+          xmas.active && (
+            <img
+              src="/images/avatar/heart-xmas.webp"
+              alt=""
+              width="216"
+              height="304"
+              loading="lazy"
+              decoding="async"
+              class="xmas-only mt-8 w-40 md:w-52"
+            />
+          )
+        }
+      </div>
     </div>
 
-    {/* El marquee se apoya en dos copias idénticas: el keyframe recorre el 50%
-        del ancho, así que al reiniciar, la copia queda donde estaba el original
-        y el loop no tiene costura. La copia va aria-hidden para que el lector de
-        pantalla no lea cada tarjeta dos veces. */}
-    <div class="marquee flex gap-6 w-max">
+    <ul class="flex flex-col lg:col-span-7">
       {
-        [false, true].map((isClone) => (
-          <div
-            class="marquee-set flex gap-6"
-            aria-hidden={isClone ? "true" : undefined}
-          >
-            {whymecards.map((card) => (
-              <div class="marquee-card glow-border flex items-start glass rounded-xl p-6 gap-4 shadow-soft flex-shrink-0 w-[85vw] sm:w-auto sm:min-w-[350px]">
-                <img
-                  src={`/images/${card.icon}.svg`}
-                  class="w-12 sm:w-14 shrink-0"
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                />
-                <div class="font-bold">
-                  <h3 class="text-1xl md:text-2xl uppercase text-secondary">
-                    {card.title}
-                  </h3>
-                  <p class="mt-2 text-sm md:text-base font-normal text-white/70">
-                    {card.text}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+        whymecards.map((card, i) => (
+          <li data-reveal style={`--reveal-delay:${i * 60}ms`} class="border-b border-white/10 py-8 first:pt-0 last:border-0">
+            <h3 class="text-2xl font-extrabold tracking-tight text-pink md:text-3xl">{card.title}</h3>
+            <p class="mt-3 max-w-xl text-lg leading-relaxed text-white/70">{card.text}</p>
+          </li>
         ))
       }
-    </div>
-
-    <div
-      data-reveal
-      class="flex flex-col justify-center items-center text-center gap-4 px-4"
-    >
-      <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold uppercase">
-        ¡Dale! Mandame un mensaje y armemos algo copado.
-      </h2>
-      <img
-        src="/images/smiling-face-with-sunglasses.svg"
-        class="w-12 sm:w-14 motion-safe:animate-wiggle"
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-      />
-    </div>
+    </ul>
   </div>
-
-  <style>
-    @keyframes marquee-scroll {
-      from {
-        transform: translate3d(0, 0, 0);
-      }
-      to {
-        transform: translate3d(-50%, 0, 0);
-      }
-    }
-
-    .marquee {
-      animation: marquee-scroll 40s linear infinite;
-      will-change: transform;
-    }
-
-    .marquee:hover,
-    .marquee:focus-within {
-      animation-play-state: paused;
-    }
-
-    .marquee-card {
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .marquee-card:hover {
-      transform: translateY(-6px);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .marquee {
-        animation: none;
-        /* Quieto, el w-max se sale de pantalla: pasa a grilla envuelta. */
-        flex-wrap: wrap;
-        justify-content: center;
-        width: 100%;
-      }
-
-      /* La copia sólo existe para que el loop no tenga costura. */
-      .marquee-set[aria-hidden="true"] {
-        display: none;
-      }
-
-      .marquee-set {
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-
-      .marquee-card:hover {
-        transform: none;
-      }
-    }
-  </style>
 </section>

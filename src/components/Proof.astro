@@ -1,0 +1,58 @@
+---
+// Portfolio y testimonios reales. Si las listas están vacías no se renderiza nada.
+import { projects } from "../constants/projects";
+import { testimonials } from "../constants/testimonials";
+---
+
+{
+  projects.length > 0 && (
+    <section id="proyectos" class="bg-ink" aria-labelledby="proyectos-heading">
+      <div class="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-28">
+        <h2 id="proyectos-heading" class="display text-[clamp(2.4rem,5.5vw,4.5rem)]">
+          Webs que ya están andando.
+        </h2>
+        <ul class="mt-12 grid gap-8 md:grid-cols-2">
+          {projects.map((p) => (
+            <li data-reveal>
+              <a href={p.url} target="_blank" rel="noopener noreferrer" class="group block">
+                <div class="overflow-hidden rounded-2xl bg-ink-2">
+                  <img
+                    src={p.image}
+                    alt={`Captura de ${p.name}`}
+                    loading="lazy"
+                    decoding="async"
+                    class="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div class="mt-4 flex items-baseline justify-between gap-4">
+                  <h3 class="text-xl font-extrabold tracking-tight group-hover:text-pink">{p.name}</h3>
+                  <span class="text-sm text-white/55">{p.type}</span>
+                </div>
+                {p.summary && <p class="mt-1 text-white/65">{p.summary}</p>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+{
+  testimonials.length > 0 && (
+    <section class="on-pink bg-pink-soft text-ink" aria-label="Lo que dicen mis clientes">
+      <ul class="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:grid-cols-2 md:px-10 lg:grid-cols-3">
+        {testimonials.map((t) => (
+          <li data-reveal>
+            <figure>
+              <blockquote class="text-xl font-bold leading-snug tracking-tight">“{t.quote}”</blockquote>
+              <figcaption class="mt-4 text-sm text-ink/70">
+                <span class="font-bold text-ink">{t.name}</span>, {t.business}
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

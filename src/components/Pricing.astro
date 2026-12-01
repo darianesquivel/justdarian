@@ -1,90 +1,363 @@
 ---
-import { pricing } from "../constants/pricing";
-import { pricingPerks } from "../constants/pricing-perks";
-import PricingCard from "./PricingCard.astro";
-import Tilt3D from "./Tilt3D.astro";
+import { formatArs, waLink } from "../constants/contact";
+import { planGroups, pricing } from "../constants/pricing";
+import { salePrice, xmas, xmasPercent } from "../constants/season";
+import Icon from "./Icon.astro";
+
+const DEFAULT_PLAN = "corporativa";
+
+// El ticket visible se elige sólo con CSS (:has + :checked): funciona sin JS
+// y no hay que reescribir el DOM.
+const ticketCss = pricing
+  .map(
+    (p) =>
+      `.builder:has(#plan-${p.id}:checked) [data-ticket="${p.id}"]{display:flex}` +
+      `.builder:has(#plan-${p.id}:checked) [data-bar="${p.id}"]{display:flex}`,
+  )
+  .join("");
+
+const message = (title: string, price?: number, sale = false) =>
+  price
+    ? sale
+      ? `¡Hola Darian! Me interesa el plan ${title} con la oferta navideña (desde ARS ${formatArs(salePrice(price))}). ¿Charlamos?`
+      : `¡Hola Darian! Me interesa el plan ${title} (desde ARS ${formatArs(price)}). ¿Charlamos?`
+    : `¡Hola Darian! Necesito un ${title.toLowerCase()}. ¿Charlamos para cotizarlo?`;
+
+/** Con temporada activa se renderizan las dos versiones y el CSS muestra una. */
+const both = xmas.active;
 ---
 
-<section
-  id="pricing"
-  class="flex flex-col justify-center items-center bg-secondary w-full"
-  aria-labelledby="pricing-heading"
->
-  <img src="/images/wavesarg.svg" alt="" aria-hidden="true" />
-
-  <div
-    class="flex flex-col items-center justify-center gap-10 px-4 py-6 text-white"
-  >
-    <div class="flex flex-col sm:flex-row gap-4 items-center text-center">
-      <h2
-        id="pricing-heading"
-        data-reveal
-        class="text-3xl sm:text-4xl md:text-5xl font-extrabold uppercase"
-      >
-        Planes y Precios
+<section id="precios" class="bg-ink" aria-labelledby="precios-heading">
+  <div class="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-28">
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+      <h2 id="precios-heading" class="display text-[clamp(2.4rem,5.5vw,4.5rem)] lg:col-span-7">
+        Armá tu presupuesto.
       </h2>
-    </div>
-
-    <div class="flex flex-col gap-2 mb-5">
-      <p
-        data-reveal
-        class="text-xl sm:text-2xl md:text-3xl font-bold text-center"
-      >
-        Soluciones adaptadas a cada tipo de proyecto
+      <p class="text-lg leading-relaxed text-white/70 lg:col-span-5">
+        Elegí lo que necesitás y mirá precio, plazo y qué incluye. Si te cierra, me lo mandás por
+        WhatsApp con un toque.
+        {
+          both && (
+            <span class="xmas-only mt-3 flex items-center gap-2 font-bold text-pink">
+              <Icon name="gift" class="size-5 shrink-0" />
+              Oferta navideña: {xmasPercent}% off en todos los planes hasta el {xmas.untilLabel}.
+            </span>
+          )
+        }
       </p>
     </div>
 
-    <div
-      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl w-full"
-    >
-      {
-        pricing.map((item, i) => (
-          // El stagger reinicia por fila (3 columnas) para que la última tarjeta
-          // no espere media pantalla de scroll.
-          <div data-reveal="zoom" data-reveal-delay={(i % 3) * 100} class="h-full">
-            <PricingCard item={item} />
-          </div>
-        ))
-      }
-    </div>
-
-    <div
-      class="grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-5xl w-full text-center"
-    >
-      {
-        pricingPerks.map((perk, i) => (
-          <div data-reveal data-reveal-delay={i * 120} class="h-full">
-            <Tilt3D max={6} class="rounded-2xl glow-border h-full">
-              <div class="flex flex-col items-center gap-3 glass rounded-2xl p-6 h-full shadow-soft">
-                <div
-                  class="tilt-layer p-3 bg-white/10 rounded-full text-secondary"
-                  style="--layer-z: 40px"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="w-7 h-7"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d={perk.path}
-                    />
-                  </svg>
-                </div>
-                <h3 class="text-xl font-bold text-white">{perk.title}</h3>
-                <p class="text-sm text-white/70">{perk.text}</p>
+    <div class="builder mt-12 grid gap-8 md:mt-16 lg:grid-cols-12 lg:gap-12">
+      <fieldset class="flex flex-col gap-8 lg:col-span-7">
+        <legend class="sr-only">¿Qué necesitás?</legend>
+        {
+          planGroups.map((group) => (
+            <div>
+              <p class="mb-3 text-sm font-bold text-white/50">{group.label}</p>
+              <div class="grid gap-2.5 sm:grid-cols-2">
+                {pricing
+                  .filter((p) => p.group === group.id)
+                  .map((p) => (
+                    <label class="plan-option group relative flex cursor-pointer items-center justify-between gap-4 rounded-2xl bg-ink-2 px-5 py-4 transition-colors hover:bg-ink-3">
+                      <input
+                        type="radio"
+                        name="plan"
+                        id={`plan-${p.id}`}
+                        value={p.id}
+                        checked={p.id === DEFAULT_PLAN}
+                        class="peer sr-only"
+                      />
+                      <span class="flex flex-col">
+                        <span class="flex items-center gap-2 font-bold">
+                          {p.short}
+                          {p.bestSeller && (
+                            <span class="rounded-full bg-pink/15 px-2 py-0.5 text-[0.7rem] font-bold text-pink">
+                              Más elegido
+                            </span>
+                          )}
+                        </span>
+                        <span class:list={["tnum mt-0.5 text-sm text-white/55", both && p.priceArs && "regular-only"]}>
+                          {p.priceArs ? `desde ARS ${formatArs(p.priceArs)}` : "a cotizar"}
+                        </span>
+                        {both && p.priceArs && (
+                          <span class="xmas-only tnum mt-0.5 text-sm text-white/55">
+                            <s class="opacity-70">{formatArs(p.priceArs)}</s> desde ARS {formatArs(salePrice(p.priceArs))}
+                          </span>
+                        )}
+                      </span>
+                      <span class="radio grid size-6 shrink-0 place-items-center rounded-full border-2 border-white/25 transition-colors">
+                        <span class="size-2.5 scale-0 rounded-full bg-ink transition-transform" />
+                      </span>
+                    </label>
+                  ))}
               </div>
-            </Tilt3D>
-          </div>
-        ))
-      }
+            </div>
+          ))
+        }
+
+        <p class="text-sm leading-relaxed text-white/50">
+          Precios de referencia en pesos argentinos. El valor final depende del alcance y lo
+          cerramos juntos antes de arrancar.
+        </p>
+      </fieldset>
+
+      <div class="lg:col-span-5">
+        <div id="ticket-slot" class="lg:sticky lg:top-24">
+          {
+            pricing.map((p, i) => (
+              <article
+                data-ticket={p.id}
+                class="ticket builder-ticket hidden flex-col p-6 sm:p-8"
+                aria-live="polite"
+              >
+                {both && p.priceArs && (
+                  <span class="xmas-only mb-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-[var(--color-xmas-red)] px-3 py-1 text-xs font-extrabold text-white">
+                    <Icon name="gift" class="size-3.5" />
+                    Oferta navideña
+                    <span class="rounded-full bg-white px-1.5 text-[var(--color-xmas-red)]">-{xmasPercent}%</span>
+                  </span>
+                )}
+
+                <h3 class="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">{p.title}</h3>
+                <p class="mt-2 text-ink/70">{p.description}</p>
+
+                <dl class="tnum mt-5 grid grid-cols-2 gap-x-4 gap-y-3 rounded-xl bg-white/45 p-4 text-sm">
+                  <div>
+                    <dt class="text-ink/60">Entrega</dt>
+                    <dd class="mt-0.5 font-bold">{p.delivery}</dd>
+                  </div>
+                  <div>
+                    <dt class="text-ink/60">Forma de pago</dt>
+                    <dd class="mt-0.5 font-bold">50% + 50%</dd>
+                  </div>
+                  {p.priceArs && (
+                    <>
+                      <div>
+                        <dt class="text-ink/60">Para arrancar</dt>
+                        <dd class:list={["mt-0.5 font-bold", both && "regular-only"]}>ARS {formatArs(p.priceArs / 2)}</dd>
+                        {both && <dd class="xmas-only mt-0.5 font-bold">ARS {formatArs(salePrice(p.priceArs) / 2)}</dd>}
+                      </div>
+                      <div>
+                        <dt class="text-ink/60">Al entregar</dt>
+                        <dd class:list={["mt-0.5 font-bold", both && "regular-only"]}>ARS {formatArs(p.priceArs / 2)}</dd>
+                        {both && <dd class="xmas-only mt-0.5 font-bold">ARS {formatArs(salePrice(p.priceArs) / 2)}</dd>}
+                      </div>
+                    </>
+                  )}
+                </dl>
+
+                <ul class="mt-5 flex flex-col gap-2.5 text-[0.95rem]">
+                  {p.features.map((f) => (
+                    <li class="flex gap-3">
+                      <Icon name="check" class="mt-0.5 size-4 text-ink" />
+                      <span class="text-ink/85">{f}</span>
+                    </li>
+                  ))}
+                  <li class="flex gap-3">
+                    <Icon name="check" class="mt-0.5 size-4 text-ink" />
+                    <span class="text-ink/85">12 meses de soporte técnico</span>
+                  </li>
+                </ul>
+
+                <hr class="ticket-rule mb-5 mt-7" />
+
+                <div class="flex items-end justify-between gap-4">
+                  <span class="flex flex-col text-sm text-ink/60">
+                    {both && p.priceArs && (
+                      <s class="xmas-only tnum font-bold text-ink/45">ARS {formatArs(p.priceArs)}</s>
+                    )}
+                    {p.priceArs ? "desde" : "Precio"}
+                  </span>
+                  <span class="tnum text-right text-4xl font-extrabold tracking-tight sm:text-5xl">
+                    {p.priceArs ? (
+                      <>
+                        <span class="mr-1 text-xl align-top">ARS</span>
+                        <span class:list={[both && "regular-only"]}>{formatArs(p.priceArs)}</span>
+                        {both && <span class="xmas-only">{formatArs(salePrice(p.priceArs))}</span>}
+                      </>
+                    ) : (
+                      "A cotizar"
+                    )}
+                  </span>
+                </div>
+
+                <a
+                  href={waLink(message(p.title, p.priceArs))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class:list={["btn btn-ink mt-6 w-full text-lg", both && p.priceArs && "regular-only"]}
+                >
+                  <Icon name="whatsapp" class="size-5" />
+                  Pedir este presupuesto
+                </a>
+                {both && p.priceArs && (
+                  <a
+                    href={waLink(message(p.title, p.priceArs, true))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="xmas-only btn btn-ink mt-6 w-full text-lg"
+                  >
+                    <Icon name="whatsapp" class="size-5" />
+                    Pedir con la oferta
+                  </a>
+                )}
+                <p class="tnum mt-4 text-center text-xs text-ink/55">
+                  justdarian · Presupuesto N.º {String(i + 1).padStart(3, "0")}
+                </p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+
+      {/* Barra fija en mobile: mientras elegís plan, el resumen y el botón de
+          WhatsApp quedan a mano aunque el ticket esté más abajo. */}
+      <div id="plan-bar" class="plan-bar fixed inset-x-3 bottom-3 z-40 lg:hidden" aria-label="Tu presupuesto">
+        {
+          pricing.map((p) => (
+            <div
+              data-bar={p.id}
+              class="hidden items-center justify-between gap-3 rounded-2xl bg-pink p-2.5 pl-4 text-ink shadow-[0_18px_40px_-12px_rgb(0_0_0/0.65)]"
+            >
+              <a href="#ticket-slot" class="min-w-0 leading-tight">
+                <span class="block truncate text-sm font-extrabold">{p.short}</span>
+                <span class:list={["tnum block text-xs text-ink/70", both && p.priceArs && "regular-only"]}>
+                  {p.priceArs ? `desde ARS ${formatArs(p.priceArs)}` : "a cotizar"} · {p.delivery}
+                </span>
+                {both && p.priceArs && (
+                  <span class="xmas-only tnum block text-xs text-ink/70">
+                    <s>{formatArs(p.priceArs)}</s> <b class="text-ink">ARS {formatArs(salePrice(p.priceArs))}</b> · {p.delivery}
+                  </span>
+                )}
+              </a>
+              <a
+                href={waLink(message(p.title, p.priceArs))}
+                target="_blank"
+                rel="noopener noreferrer"
+                class:list={["btn btn-ink shrink-0 !px-4 !py-3 text-sm", both && p.priceArs && "regular-only"]}
+              >
+                <Icon name="whatsapp" class="size-4" />
+                Pedir
+              </a>
+              {both && p.priceArs && (
+                <a
+                  href={waLink(message(p.title, p.priceArs, true))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="xmas-only btn btn-ink shrink-0 !px-4 !py-3 text-sm"
+                >
+                  <Icon name="whatsapp" class="size-4" />
+                  Pedir
+                </a>
+              )}
+            </div>
+          ))
+        }
+      </div>
     </div>
   </div>
-
-  <img src="/images/wavesarg2.svg" alt="" aria-hidden="true" />
 </section>
+
+<style is:inline set:html={ticketCss}></style>
+
+<style>
+  .plan-bar {
+    transform: translateY(calc(100% + 1rem));
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 0.5s var(--ease-out-expo),
+      opacity 0.3s ease;
+  }
+
+  .plan-bar.is-visible {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .plan-option:has(input:checked) {
+    background: var(--color-pink);
+    color: var(--color-ink);
+  }
+
+  .plan-option:has(input:checked) .text-white\/55 {
+    color: rgb(35 31 32 / 0.65);
+  }
+
+  .plan-option:has(input:checked) .bg-pink\/15 {
+    background: var(--color-ink);
+  }
+
+  .plan-option:has(input:checked) .radio {
+    border-color: var(--color-ink);
+  }
+
+  .plan-option:has(input:checked) .radio > span {
+    scale: 1;
+  }
+
+  .plan-option:has(input:focus-visible) {
+    outline: 2px solid var(--color-pink);
+    outline-offset: 3px;
+  }
+
+  /* Muescas a la altura de la línea punteada, medida desde abajo
+     (precio + botón + número de presupuesto). */
+  .builder-ticket {
+    --cut: calc(100% - 200px);
+  }
+
+  @media (min-width: 640px) {
+    .builder-ticket {
+      --cut: calc(100% - var(--cut-sm, 216px));
+    }
+  }
+
+  /* El ticket "se imprime" cada vez que cambia el plan. */
+  [data-ticket] {
+    animation: print 0.7s var(--ease-out-expo);
+  }
+
+  @keyframes print {
+    from {
+      opacity: 0;
+      transform: translateY(-14px);
+      clip-path: inset(0 0 100% 0 round 18px);
+    }
+    to {
+      clip-path: inset(0 0 0 0 round 18px);
+    }
+  }
+</style>
+
+<script>
+  // La barra aparece mientras las opciones están en pantalla y el botón del
+  // ticket no; en desktop el ticket es sticky y no hace falta.
+  const bar = document.getElementById("plan-bar");
+  const options = document.querySelector<HTMLElement>("#precios fieldset");
+  const ctas = document.querySelectorAll<HTMLElement>("[data-ticket] .btn");
+
+  if (bar && options && "IntersectionObserver" in window) {
+    let optionsInView = false;
+    const ctaInView = new Set<Element>();
+
+    const update = () => {
+      const show = optionsInView && ctaInView.size === 0;
+      bar.classList.toggle("is-visible", show);
+      bar.inert = !show;
+    };
+
+    new IntersectionObserver(([entry]) => {
+      optionsInView = entry.isIntersecting;
+      update();
+    }).observe(options);
+
+    const ctaObserver = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? ctaInView.add(e.target) : ctaInView.delete(e.target)));
+      update();
+    });
+    ctas.forEach((el) => ctaObserver.observe(el));
+    update();
+  }
+</script>

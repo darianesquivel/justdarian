@@ -1,0 +1,94 @@
+---
+import { xmas } from "../constants/season";
+const steps = [
+  {
+    title: "Charlamos",
+    text: "Me contás qué necesitás por WhatsApp, mail o videollamada. Definimos alcance, plazo y precio.",
+  },
+  {
+    title: "Arrancamos",
+    text: "Con el 50% del total empiezo a trabajar en el diseño y desarrollo de tu web.",
+  },
+  {
+    title: "Entrego y publicamos",
+    text: "Cuando está lista, abonás el 50% restante y tu web sale al mundo con tu dominio.",
+  },
+  {
+    title: "Te sigo acompañando",
+    text: "Durante 12 meses tenés soporte técnico ante cualquier inconveniente, sin costo extra.",
+  },
+];
+---
+
+<section id="proceso" class="relative bg-ink" aria-labelledby="proceso-heading">
+  <div class="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-28">
+    <div class="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+      <h2 id="proceso-heading" class="display max-w-2xl text-[clamp(2.4rem,5.5vw,4.5rem)]">
+        Así trabajamos, <span class="text-pink">sin vueltas.</span>
+      </h2>
+      <img
+        src="/images/avatar/laptop.webp"
+        alt=""
+        width="422"
+        height="422"
+        loading="lazy"
+        decoding="async"
+        class:list={["hidden w-40 md:block lg:w-48", xmas.active && "regular-only"]}
+      />
+      {
+        xmas.active && (
+          <img
+            src="/images/avatar/laptop-xmas.webp"
+            alt=""
+            width="212"
+            height="272"
+            loading="lazy"
+            decoding="async"
+            class="xmas-only hidden w-40 md:block lg:w-48"
+          />
+        )
+      }
+    </div>
+
+    <ol class="process mt-14 grid gap-10 md:mt-20 md:grid-cols-4 md:gap-6">
+      {
+        steps.map((s, i) => (
+          <li data-reveal style={`--reveal-delay:${i * 110}ms`} class="process-step relative flex gap-5 md:flex-col">
+            <span class="step-dot tnum relative z-10 grid size-12 shrink-0 place-items-center rounded-full bg-pink text-lg font-extrabold text-ink">
+              {i + 1}
+            </span>
+            <div>
+              <h3 class="text-xl font-extrabold tracking-tight">{s.title}</h3>
+              <p class="mt-2 leading-relaxed text-white/65">{s.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  /* Riel que une los pasos: vertical en mobile, horizontal desde md. */
+  .process-step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 23px;
+    top: 48px;
+    bottom: -40px;
+    width: 2px;
+    background: repeating-linear-gradient(to bottom, rgb(247 181 205 / 0.4) 0 6px, transparent 6px 12px);
+  }
+
+  @media (min-width: 768px) {
+    .process-step:not(:last-child)::before {
+      left: 56px;
+      right: -24px;
+      top: 23px;
+      bottom: auto;
+      width: auto;
+      height: 2px;
+      background: repeating-linear-gradient(to right, rgb(247 181 205 / 0.4) 0 6px, transparent 6px 12px);
+    }
+  }
+</style>

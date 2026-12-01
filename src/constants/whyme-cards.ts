@@ -1,27 +1,23 @@
+// Sólo hechos del servicio (ver PRODUCT.md). Nada de claims que no se puedan sostener.
 export const whymecards = [
   {
-    title: "Experiencia que se nota",
-    icon: "briefcase",
-    text: "Llevo años creando y perfeccionando sitios web. Sé lo que funciona y cómo hacerlo brillar.",
+    title: "Un solo interlocutor",
+    text: "Me escribís por WhatsApp y te respondo yo. El que diseña y programa tu web es el mismo que te atiende, sin agencia en el medio.",
   },
   {
-    title: "Creatividad que te hace destacar",
-    icon: "artist-palette",
-    text: "La clave para diferenciarte es ofrecer experiencias únicas que conecten con tu audiencia y dejen huella.",
+    title: "Pagás una vez y es tuya",
+    text: "Un único pago por el desarrollo, mitad al arrancar y mitad al entregar. Sin cuotas mensuales por tu web.",
   },
   {
-    title: "Flexibilidad total",
-    icon: "joker",
-    text: "Me adapto a vos y a lo que tu proyecto necesita, porque cada cliente es único.",
+    title: "12 meses de respaldo",
+    text: "Durante el primer año tenés soporte técnico ante cualquier inconveniente. Si algo falla, lo resolvemos.",
   },
   {
-    title: "Atención al detalle",
-    icon: "magnifying-glass",
-    text: "Los pequeños detalles marcan la diferencia. Me aseguro de que todo en tu proyecto sea perfecto.",
+    title: "Estés donde estés",
+    text: "Trabajo de forma remota con clientes de cualquier provincia o país, por WhatsApp, email o videollamada.",
   },
   {
-    title: "Transparencia total",
-    icon: "right-anger-bubble",
-    text: "La comunicación fluida es el secreto para el éxito de cualquier proyecto.",
+    title: "Crece con vos",
+    text: "Cuando lo necesites podés sumar secciones, funciones o integraciones nuevas sobre la misma base.",
   },
 ];

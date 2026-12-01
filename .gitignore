@@ -24,3 +24,8 @@ pnpm-debug.log*
 .idea/
 .vercel
 .env*
+
+# impeccable: capturas locales
+.impeccable/review/
+.impeccable/mocks/
+.playwright-mcp/

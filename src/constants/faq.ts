@@ -10,11 +10,11 @@ export const faq = [
   },
   {
     q: "¿Qué incluye el precio?",
-    a: "Según el plan: dominio .com.ar, hosting, diseño responsive, optimización SEO y email profesional. Además, un año de soporte y mantenimiento técnico ante cualquier inconveniente.",
+    a: "El diseño y desarrollo completo según el plan: diseño responsive y optimización SEO, entre otros. Además, un año de soporte y mantenimiento técnico ante cualquier inconveniente.",
   },
   {
     q: "¿Tengo que pagar todos los meses?",
-    a: "No. Es un único pago por el desarrollo, que es tuyo para siempre. Al año solo renovás dominio y hosting; nada más.",
+    a: "No. Es un único pago por el desarrollo, y la web es tuya para siempre.",
   },
   {
     q: "¿Las modificaciones están incluidas?",
