@@ -245,13 +245,14 @@ const swags = Array.from({ length: SWAGS }, (_, s) => ({
     animation-delay: var(--dl);
   }
 
+  /* Sólo opacity: el compositor la anima sin repintar ni usar el hilo principal. */
   @keyframes glow {
     0%,
     100% {
-      filter: brightness(1.08) saturate(1.1);
+      opacity: 1;
     }
     50% {
-      filter: brightness(0.72) saturate(0.9);
+      opacity: 0.68;
     }
   }
 
@@ -259,11 +260,9 @@ const swags = Array.from({ length: SWAGS }, (_, s) => ({
     0%,
     100% {
       opacity: 0.6;
-      scale: 1;
     }
     50% {
-      opacity: 0.25;
-      scale: 0.85;
+      opacity: 0.22;
     }
   }
 

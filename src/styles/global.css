@@ -227,9 +227,16 @@ html.is-xmas {
 }
 
 :root {
-  --color-xmas-red: #e5484d;
+  --color-xmas-red: #c62f37;
   --color-xmas-green: #30a46c;
   --color-xmas-gold: #ffc53d;
+}
+
+/* Secciones bajo el pliegue: se renderizan recién al acercarse a la pantalla.
+   No usar en secciones con hijos position:fixed (la contención los rompe). */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
 }
 
 /* ---------- Reveal on scroll ---------- */

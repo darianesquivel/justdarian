@@ -76,12 +76,12 @@ const both = xmas.active;
                             </span>
                           )}
                         </span>
-                        <span class:list={["tnum mt-0.5 text-sm text-white/55", both && p.priceArs && "regular-only"]}>
+                        <span class:list={["tnum mt-0.5 text-sm text-white/65", both && p.priceArs && "regular-only"]}>
                           {p.priceArs ? `desde ARS ${formatArs(p.priceArs)}` : "a cotizar"}
                         </span>
                         {both && p.priceArs && (
-                          <span class="xmas-only tnum mt-0.5 text-sm text-white/55">
-                            <s class="opacity-70">{formatArs(p.priceArs)}</s> desde ARS {formatArs(salePrice(p.priceArs))}
+                          <span class="xmas-only tnum mt-0.5 text-sm text-white/65">
+                            <s>{formatArs(p.priceArs)}</s> desde ARS {formatArs(salePrice(p.priceArs))}
                           </span>
                         )}
                       </span>
@@ -123,22 +123,22 @@ const both = xmas.active;
 
                 <dl class="tnum mt-5 grid grid-cols-2 gap-x-4 gap-y-3 rounded-xl bg-white/45 p-4 text-sm">
                   <div>
-                    <dt class="text-ink/60">Entrega</dt>
+                    <dt class="text-ink/80">Entrega</dt>
                     <dd class="mt-0.5 font-bold">{p.delivery}</dd>
                   </div>
                   <div>
-                    <dt class="text-ink/60">Forma de pago</dt>
+                    <dt class="text-ink/80">Forma de pago</dt>
                     <dd class="mt-0.5 font-bold">50% + 50%</dd>
                   </div>
                   {p.priceArs && (
                     <>
                       <div>
-                        <dt class="text-ink/60">Para arrancar</dt>
+                        <dt class="text-ink/80">Para arrancar</dt>
                         <dd class:list={["mt-0.5 font-bold", both && "regular-only"]}>ARS {formatArs(p.priceArs / 2)}</dd>
                         {both && <dd class="xmas-only mt-0.5 font-bold">ARS {formatArs(salePrice(p.priceArs) / 2)}</dd>}
                       </div>
                       <div>
-                        <dt class="text-ink/60">Al entregar</dt>
+                        <dt class="text-ink/80">Al entregar</dt>
                         <dd class:list={["mt-0.5 font-bold", both && "regular-only"]}>ARS {formatArs(p.priceArs / 2)}</dd>
                         {both && <dd class="xmas-only mt-0.5 font-bold">ARS {formatArs(salePrice(p.priceArs) / 2)}</dd>}
                       </div>
@@ -162,9 +162,9 @@ const both = xmas.active;
                 <hr class="ticket-rule mb-5 mt-7" />
 
                 <div class="flex items-end justify-between gap-4">
-                  <span class="flex flex-col text-sm text-ink/60">
+                  <span class="flex flex-col text-sm text-ink/80">
                     {both && p.priceArs && (
-                      <s class="xmas-only tnum font-bold text-ink/45">ARS {formatArs(p.priceArs)}</s>
+                      <s class="xmas-only tnum font-bold text-ink/80">ARS {formatArs(p.priceArs)}</s>
                     )}
                     {p.priceArs ? "desde" : "Precio"}
                   </span>
@@ -201,7 +201,7 @@ const both = xmas.active;
                     Pedir con la oferta
                   </a>
                 )}
-                <p class="tnum mt-4 text-center text-xs text-ink/55">
+                <p class="tnum mt-4 text-center text-xs text-ink/80">
                   justdarian · Presupuesto N.º {String(i + 1).padStart(3, "0")}
                 </p>
               </article>
@@ -281,8 +281,8 @@ const both = xmas.active;
     color: var(--color-ink);
   }
 
-  .plan-option:has(input:checked) .text-white\/55 {
-    color: rgb(35 31 32 / 0.65);
+  .plan-option:has(input:checked) .text-white\/65 {
+    color: rgb(35 31 32 / 0.82);
   }
 
   .plan-option:has(input:checked) .bg-pink\/15 {

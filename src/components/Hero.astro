@@ -6,7 +6,7 @@ import Icon from "./Icon.astro";
 
 // Nieve del hero: posiciones fijas (pseudoaleatorias) para que el HTML no
 // cambie entre builds. Las de índice impar no se muestran en mobile.
-const FLAKES = 42;
+const FLAKES = 28;
 const rand = (n: number) => {
   const x = Math.sin(n * 9301 + 49297) * 233280;
   return x - Math.floor(x);
@@ -122,15 +122,14 @@ const included = [
           href="#precios"
           class="ticket block p-3 shadow-[0_24px_50px_-20px_rgb(0_0_0/0.7)] sm:p-4"
           style="--cut: 64%"
-          aria-label={`Ver precios: tu web desde ARS ${formatArs(cheapest.priceArs!)}`}
         >
           <span class="block text-base sm:text-lg font-extrabold leading-tight">Tu web</span>
-          <span class="mt-1 block whitespace-nowrap text-xs text-ink/65 sm:text-sm">Lista en {cheapest.delivery}</span>
+          <span class="mt-1 block whitespace-nowrap text-xs text-ink/80 sm:text-sm">Lista en {cheapest.delivery}</span>
           <hr class="ticket-rule my-2.5 sm:my-3" />
           <span class="flex items-end justify-between gap-2 whitespace-nowrap">
-            <span class="flex flex-col text-xs font-medium leading-tight text-ink/60">
+            <span class="flex flex-col text-xs font-medium leading-tight text-ink/80">
               {xmas.active && (
-                <s class="xmas-only tnum text-[0.7rem] font-bold text-ink/45">{formatArs(cheapest.priceArs!)}</s>
+                <s class="xmas-only tnum text-[0.7rem] font-bold text-ink/75">{formatArs(cheapest.priceArs!)}</s>
               )}
               desde
             </span>
@@ -237,17 +236,14 @@ const included = [
     grid-area: 1 / 1;
     opacity: 0;
     transform: translateY(0.3em);
-    filter: blur(4px);
     transition:
       opacity 0.4s ease,
-      transform 0.6s var(--ease-out-expo),
-      filter 0.4s ease;
+      transform 0.6s var(--ease-out-expo);
   }
 
   .rotator-word.is-active {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 </style>
 
