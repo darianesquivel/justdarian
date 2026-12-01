@@ -1,0 +1,26 @@
+---
+import Icon from "../components/Icon.astro";
+import { waLink } from "../constants/contact";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout noindex>
+  <section class="mx-auto flex min-h-[80dvh] max-w-3xl flex-col items-start justify-center gap-6 px-5 pt-28 md:px-10">
+    <p class="tnum text-sm font-bold text-pink">Error 404</p>
+    <h1 class="display text-[clamp(2.6rem,7vw,5rem)]">Esta página no existe.</h1>
+    <p class="max-w-xl text-lg leading-relaxed text-white/75">
+      Puede que el link esté mal escrito o que la página ya no esté. Volvé al inicio o escribime y te
+      ayudo.
+    </p>
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <a href="/" class="btn btn-pink text-lg">
+        Volver al inicio
+        <Icon name="arrow" class="size-5" />
+      </a>
+      <a href={waLink()} target="_blank" rel="noopener noreferrer" class="btn btn-ghost text-lg">
+        <Icon name="whatsapp" class="size-5" />
+        Escribime
+      </a>
+    </div>
+  </section>
+</Layout>

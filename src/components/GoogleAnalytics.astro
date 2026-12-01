@@ -1,0 +1,60 @@
+---
+// Google Analytics 4 sin costo de velocidad: la cola de gtag se arma al toque,
+// pero el script de Google recién se descarga con la primera interacción o a
+// los 3,5 s de terminar la carga. Los eventos previos quedan en dataLayer.
+//
+// Eventos:
+// - generate_lead { method: "whatsapp" | "email", location, plan }
+//   location = id del elemento/sección donde estaba el link (hero, ticket-slot,
+//   plan-bar, faq, contacto, main-header, floating-wa, footer…)
+//   plan = data-plan del link (landing, corporativa…) o "none".
+const GA_ID = "G-8JC3MMR8WV";
+---
+
+<script is:inline define:vars={{ id: GA_ID }}>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  window.gtag = gtag;
+  gtag("js", new Date());
+  gtag("config", id);
+
+  var loaded = false;
+  var triggers = ["scroll", "pointerdown", "keydown", "touchstart"];
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    triggers.forEach(function (t) {
+      removeEventListener(t, load);
+    });
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+    document.head.appendChild(s);
+  }
+  triggers.forEach(function (t) {
+    addEventListener(t, load, { once: true, passive: true });
+  });
+  addEventListener("load", function () {
+    setTimeout(load, 3500);
+  });
+
+  document.addEventListener(
+    "click",
+    function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a) return;
+      var href = a.getAttribute("href") || "";
+      var holder = a.id ? a : a.closest("[id]");
+      var location = holder ? holder.id : a.closest("footer") ? "footer" : "other";
+      if (a.closest("footer")) location = "footer";
+      if (href.indexOf("wa.me") > -1) {
+        gtag("event", "generate_lead", { method: "whatsapp", location: location, plan: a.dataset.plan || "none" });
+      } else if (href.indexOf("mailto:") === 0) {
+        gtag("event", "generate_lead", { method: "email", location: location, plan: "none" });
+      }
+    },
+    true,
+  );
+</script>

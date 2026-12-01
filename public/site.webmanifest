@@ -1,0 +1,10 @@
+{
+  "name": "justdarian · Diseño y desarrollo web",
+  "short_name": "justdarian",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#231f20",
+  "theme_color": "#231f20",
+  "lang": "es-AR",
+  "icons": [{ "src": "/favicon.png", "sizes": "180x180", "type": "image/png" }]
+}

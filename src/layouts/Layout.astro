@@ -2,6 +2,7 @@
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import FloatingWhatsApp from "../components/FloatingWhatsApp.astro";
+import GoogleAnalytics from "../components/GoogleAnalytics.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import ScrollReveal from "../components/ScrollReveal.astro";
@@ -9,6 +10,12 @@ import { EMAIL, GITHUB, LINKEDIN, PHONE } from "../constants/contact";
 import { pricing } from "../constants/pricing";
 import { xmas } from "../constants/season";
 import "../styles/global.css";
+
+interface Props {
+  /** Páginas que no deben aparecer en Google (ej. 404). */
+  noindex?: boolean;
+}
+const { noindex = false } = Astro.props;
 
 const SITE = "https://www.justdarian.com";
 const canonical = new URL(Astro.url.pathname, SITE).href;
@@ -88,7 +95,7 @@ const websiteSchema = {
 
     <title>{TITLE}</title>
     <meta name="description" content={DESCRIPTION} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="author" content="Darian Esquivel" />
@@ -113,6 +120,7 @@ const websiteSchema = {
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <link rel="preload" href="/fonts/StackSansText-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/StackSansText-Bold.woff2" as="font" type="font/woff2" crossorigin />
@@ -132,5 +140,6 @@ const websiteSchema = {
     <ScrollReveal />
     <Analytics />
     <SpeedInsights />
+    <GoogleAnalytics />
   </body>
 </html>

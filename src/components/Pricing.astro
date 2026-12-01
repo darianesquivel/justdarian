@@ -183,6 +183,7 @@ const both = xmas.active;
 
                 <a
                   href={waLink(message(p.title, p.priceArs))}
+                  data-plan={p.id}
                   target="_blank"
                   rel="noopener noreferrer"
                   class:list={["btn btn-ink mt-6 w-full text-lg", both && p.priceArs && "regular-only"]}
@@ -193,6 +194,7 @@ const both = xmas.active;
                 {both && p.priceArs && (
                   <a
                     href={waLink(message(p.title, p.priceArs, true))}
+                  data-plan={p.id}
                     target="_blank"
                     rel="noopener noreferrer"
                     class="xmas-only btn btn-ink mt-6 w-full text-lg"
@@ -232,6 +234,7 @@ const both = xmas.active;
               </a>
               <a
                 href={waLink(message(p.title, p.priceArs))}
+                  data-plan={p.id}
                 target="_blank"
                 rel="noopener noreferrer"
                 class:list={["btn btn-ink shrink-0 !px-4 !py-3 text-sm", both && p.priceArs && "regular-only"]}
@@ -242,6 +245,7 @@ const both = xmas.active;
               {both && p.priceArs && (
                 <a
                   href={waLink(message(p.title, p.priceArs, true))}
+                  data-plan={p.id}
                   target="_blank"
                   rel="noopener noreferrer"
                   class="xmas-only btn btn-ink shrink-0 !px-4 !py-3 text-sm"
