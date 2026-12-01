@@ -1,4 +1,10 @@
 ---
+// Confetti.astro
+// Canvas-based confetti — much better mobile performance than CSS animations.
+// Drops to fewer particles on mobile automatically via JS devicePixelRatio / screen width.
+---
+
+<!-- ---
 const numberOfPapers = 120;
 const colors = ["#74ACDF", "#FFFFFF"];
 const goldenColor = "#F6B40E";
@@ -101,4 +107,198 @@ const papers = Array.from({ length: numberOfPapers }).map((_, index) => {
       display: none !important;
     }
   }
+</style> -->
+<canvas id="confetti-canvas"></canvas>
+
+<style>
+  #confetti-canvas {
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+  }
 </style>
+
+<script>
+  (() => {
+    const canvas = document.getElementById(
+      "confetti-canvas",
+    ) as HTMLCanvasElement;
+    const ctx = canvas.getContext("2d")!;
+
+    // ── Palette: Argentina + gold sun ──────────────────────────────────────
+    const COLORS = [
+      { r: 116, g: 172, b: 223 }, // celeste
+      { r: 116, g: 172, b: 223 }, // celeste (weighted)
+      { r: 255, g: 255, b: 255 }, // white
+      { r: 255, g: 255, b: 255 }, // white (weighted)
+      { r: 246, g: 180, b: 14 }, // gold sun (rare)
+    ];
+
+    // ── Device-aware particle count ────────────────────────────────────────
+    const isMobile = window.innerWidth < 768;
+    const COUNT = isMobile ? 55 : 120;
+    const DPR = Math.min(window.devicePixelRatio || 1, 2); // cap at 2x
+
+    // ── Canvas sizing ──────────────────────────────────────────────────────
+    function resize() {
+      canvas.width = window.innerWidth * DPR;
+      canvas.height = window.innerHeight * DPR;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+
+    const W = () => window.innerWidth;
+    const H = () => window.innerHeight;
+
+    // ── Particle factory ───────────────────────────────────────────────────
+    interface Particle {
+      x: number;
+      y: number;
+      w: number;
+      h: number;
+      color: { r: number; g: number; b: number };
+      isSun: boolean;
+      vx: number; // horizontal drift per frame
+      vy: number; // fall speed per frame
+      rotX: number; // rotation angles (radians)
+      rotY: number;
+      rotZ: number;
+      dRotX: number; // delta per frame
+      dRotY: number;
+      dRotZ: number;
+      opacity: number;
+      layer: number; // 1–3, affects speed + z-order feel
+    }
+
+    function createParticle(initialY?: number): Particle {
+      const isSun = Math.random() > 0.94;
+      const layer = Math.floor(Math.random() * 3) + 1; // 1=far 3=close
+      const speed = (0.4 + Math.random() * 0.6) / layer; // close = faster
+      const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+
+      return {
+        x: Math.random() * W(),
+        y: initialY !== undefined ? initialY : Math.random() * -H(),
+        w: isSun ? 10 : 5 + Math.random() * 8,
+        h: isSun ? 10 : 10 + Math.random() * 8,
+        color,
+        isSun,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: (1.2 + Math.random() * 2.0) * speed,
+        rotX: Math.random() * Math.PI * 2,
+        rotY: Math.random() * Math.PI * 2,
+        rotZ: Math.random() * Math.PI * 2,
+        dRotX: (Math.random() - 0.5) * 0.08,
+        dRotY: (Math.random() - 0.5) * 0.06,
+        dRotZ: (Math.random() - 0.5) * 0.04,
+        opacity: 0.75 + Math.random() * 0.25,
+        layer,
+      };
+    }
+
+    // Seed particles spread across the full height on first load
+    const particles: Particle[] = Array.from({ length: COUNT }, () =>
+      createParticle(Math.random() * H()),
+    );
+
+    // ── Drawing helpers ────────────────────────────────────────────────────
+    function drawParticle(p: Particle) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rotZ);
+
+      const { r, g, b } = p.color;
+      ctx.globalAlpha = p.opacity;
+
+      if (p.isSun) {
+        // Filled circle
+        ctx.beginPath();
+        ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgb(${r},${g},${b})`;
+        ctx.fill();
+        // Subtle ring
+        ctx.strokeStyle = `rgba(255,255,255,0.4)`;
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      } else {
+        // Rectangular paper, foreshortened by rotX to fake 3-D flip
+        const scaleX = Math.abs(Math.cos(p.rotX));
+        const scaleY = Math.abs(Math.cos(p.rotY));
+        const visW = Math.max(p.w * scaleX, 1);
+        const visH = Math.max(p.h * scaleY, 1);
+
+        // Slight shine on one side
+        const grad = ctx.createLinearGradient(-visW / 2, 0, visW / 2, 0);
+        grad.addColorStop(0, `rgb(${r},${g},${b})`);
+        grad.addColorStop(0.8, `rgb(${r},${g},${b})`);
+        grad.addColorStop(1, `rgba(255,255,255,0.4)`);
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.roundRect(-visW / 2, -visH / 2, visW, visH, 2);
+        ctx.fill();
+
+        // Paper shadow for depth
+        ctx.shadowColor = "rgba(0,0,0,0.08)";
+        ctx.shadowOffsetX = 1;
+        ctx.shadowOffsetY = 1;
+        ctx.shadowBlur = 2;
+      }
+
+      ctx.restore();
+    }
+
+    // ── Animation loop ─────────────────────────────────────────────────────
+    let lastTime = 0;
+    let raf: number;
+
+    // Visibility API: pause when tab hidden → avoid stale delta spikes
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        cancelAnimationFrame(raf);
+      } else {
+        lastTime = 0;
+        loop(performance.now());
+      }
+    });
+
+    function loop(now: number) {
+      raf = requestAnimationFrame(loop);
+
+      // Cap delta at 50 ms (handles tab-switch resume gracefully)
+      const delta = Math.min(now - lastTime, 50);
+      lastTime = now;
+      const dt = delta / 16.67; // normalised to 60 fps
+
+      ctx.clearRect(0, 0, W(), H());
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+
+        // Update position
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.rotX += p.dRotX * dt;
+        p.rotY += p.dRotY * dt;
+        p.rotZ += p.dRotZ * dt;
+
+        // Gentle horizontal wander (sine drift)
+        p.x += Math.sin(p.y * 0.012 + p.rotZ) * 0.25 * dt;
+
+        // Recycle when off-screen bottom
+        if (p.y > H() + 20) {
+          particles[i] = createParticle(-20);
+        }
+
+        drawParticle(p);
+      }
+    }
+
+    loop(performance.now());
+  })();
+</script>

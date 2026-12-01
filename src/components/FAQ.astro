@@ -1,0 +1,161 @@
+---
+import { faq } from "../constants/faq";
+
+// FAQPage schema para que Google pueda mostrar las preguntas como rich results.
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+---
+
+<section
+  id="faq"
+  class="relative bg-primary text-white py-20 px-6"
+  aria-labelledby="faq-heading"
+>
+  <div class="grid-bg opacity-40" aria-hidden="true"></div>
+
+  <div class="relative z-10 max-w-3xl mx-auto flex flex-col gap-10">
+    <div class="flex flex-col items-center text-center gap-4">
+      <h2
+        id="faq-heading"
+        data-reveal
+        class="text-3xl sm:text-4xl md:text-5xl font-extrabold uppercase"
+      >
+        Preguntas frecuentes
+      </h2>
+      <p data-reveal data-reveal-delay="100" class="text-white/70 max-w-xl">
+        Lo que casi todos me consultan antes de arrancar. ¿Te quedó otra duda?
+        Escribime y la resolvemos.
+      </p>
+    </div>
+
+    <ul class="flex flex-col gap-3">
+      {
+        faq.map((item, i) => (
+          <li data-reveal data-reveal-delay={Math.min(i, 4) * 60}>
+            <details class="faq-item group glass glow-border rounded-2xl overflow-hidden">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none p-5 font-bold text-lg select-none">
+                <span>{item.q}</span>
+                <svg
+                  class="faq-chevron w-5 h-5 shrink-0 text-secondary transition-transform duration-300"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                <div class="faq-answer-clip">
+                  <p class="px-5 pb-5 text-white/70 leading-relaxed">{item.a}</p>
+                </div>
+              </div>
+            </details>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div data-reveal class="flex flex-col items-center gap-4 text-center">
+      <p class="text-lg font-bold">¿Tenés otra pregunta?</p>
+      <a
+        href="https://wa.me/5491121547438"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="border-2 border-secondary text-secondary font-extrabold rounded-full p-2 px-8 uppercase transition-colors duration-300 hover:bg-secondary hover:text-primary"
+      >
+        Escribime
+      </a>
+    </div>
+  </div>
+
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(faqSchema)}
+  />
+</section>
+
+<style>
+  /* El chevron gira cuando el details está abierto. */
+  details[open] .faq-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* Animar la apertura con grid-rows: 0fr -> 1fr da transición de altura
+     sin conocer la altura exacta del contenido. */
+  .faq-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* El hijo directo del grid necesita min-height:0 + overflow:hidden para que
+     0fr colapse a 0 real; el padding del párrafo vive dentro de este clip. */
+  .faq-answer-clip {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  details[open] .faq-answer {
+    grid-template-rows: 1fr;
+  }
+
+  /* Durante el cierre mantenemos [open] pero forzamos el colapso a 0fr para que
+     la transición corra; el JS quita [open] recién en transitionend. */
+  details[open].is-closing .faq-answer {
+    grid-template-rows: 0fr;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-chevron,
+    .faq-answer {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // details/summary nativo se abre al instante; para que la transición CSS
+  // corra al cerrar, retrasamos el quite del atributo [open] un frame tras
+  // arrancar el colapso. Sólo cuando hay animación permitida.
+  function initFaq() {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
+    const items = document.querySelectorAll<HTMLDetailsElement>(".faq-item");
+
+    items.forEach((el) => {
+      const summary = el.querySelector("summary");
+      const answer = el.querySelector<HTMLElement>(".faq-answer");
+      if (!summary || !answer) return;
+
+      summary.addEventListener("click", (e) => {
+        // Sólo interceptamos el cierre; la apertura anima sola con [open].
+        if (!el.open) return;
+        e.preventDefault();
+        el.classList.add("is-closing");
+        answer.addEventListener(
+          "transitionend",
+          () => {
+            el.open = false;
+            el.classList.remove("is-closing");
+          },
+          { once: true },
+        );
+      });
+    });
+  }
+
+  initFaq();
+  document.addEventListener("astro:after-swap", initFaq);
+</script>

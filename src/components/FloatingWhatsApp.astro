@@ -1,0 +1,64 @@
+---
+const phoneNumber = "5491121547438";
+const message = encodeURIComponent("¡Hola Darian! Quiero consultarte por un proyecto.");
+const whatsappLink = `https://wa.me/${phoneNumber}?text=${message}`;
+---
+
+<a
+  id="floating-wa"
+  href={whatsappLink}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Escribime por WhatsApp"
+  class="fixed bottom-5 right-5 z-50 flex items-center rounded-full bg-[#25D366] text-white font-bold shadow-lg shadow-black/30 p-4 translate-y-24 opacity-0 transition-all duration-500 md:hover:scale-105 group"
+>
+  <span
+    class="absolute inset-0 rounded-full bg-[#25D366] motion-safe:animate-ping opacity-60 -z-10"
+    aria-hidden="true"></span>
+
+  <img
+    src="/icons/whatsapp.svg"
+    alt=""
+    aria-hidden="true"
+    class="w-7 h-7 shrink-0 brightness-0 invert"
+  />
+
+  {/* El texto aparece al pasar el cursor en desktop; en mobile queda solo el
+      ícono. El espacio ícono-texto se agrega con ml recién al expandir, para
+      que en reposo el botón sea un círculo perfecto. */}
+  <span
+    class="hidden md:inline-block max-w-0 ml-0 overflow-hidden whitespace-nowrap group-hover:max-w-[12rem] group-hover:ml-3 transition-all duration-500"
+  >
+    Hablemos
+  </span>
+</a>
+
+<script>
+  // Aparece recién tras pasar el hero, para no tapar el CTA principal de entrada.
+  function initFloatingWa() {
+    const btn = document.getElementById("floating-wa");
+    if (!btn) return;
+
+    const show = () => btn.classList.remove("translate-y-24", "opacity-0");
+    const hide = () => btn.classList.add("translate-y-24", "opacity-0");
+
+    const hero = document.getElementById("hero");
+    if (!hero || !("IntersectionObserver" in window)) {
+      show();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        // Visible cuando el hero deja de estar en pantalla.
+        if (entry.isIntersecting) hide();
+        else show();
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(hero);
+  }
+
+  initFloatingWa();
+  document.addEventListener("astro:after-swap", initFloatingWa);
+</script>

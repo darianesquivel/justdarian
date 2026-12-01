@@ -1,0 +1,127 @@
+---
+import { whymecards } from "../constants/whyme-cards";
+---
+
+<section
+  id="why-me"
+  class="bg-primary relative"
+  aria-labelledby="why-me-heading"
+>
+  <div class="grid-bg opacity-50" aria-hidden="true"></div>
+
+  <div class="flex flex-col gap-10 overflow-hidden relative py-16 text-white">
+    <div class="flex justify-center text-center">
+      <h2
+        id="why-me-heading"
+        data-reveal
+        class="text-3xl sm:text-4xl md:text-5xl font-extrabold uppercase"
+      >
+        ¿Por qué trabajar conmigo?
+      </h2>
+    </div>
+
+    {/* El marquee se apoya en dos copias idénticas: el keyframe recorre el 50%
+        del ancho, así que al reiniciar, la copia queda donde estaba el original
+        y el loop no tiene costura. La copia va aria-hidden para que el lector de
+        pantalla no lea cada tarjeta dos veces. */}
+    <div class="marquee flex gap-6 w-max">
+      {
+        [false, true].map((isClone) => (
+          <div
+            class="marquee-set flex gap-6"
+            aria-hidden={isClone ? "true" : undefined}
+          >
+            {whymecards.map((card) => (
+              <div class="marquee-card glow-border flex items-start glass rounded-xl p-6 gap-4 shadow-soft flex-shrink-0 w-[85vw] sm:w-auto sm:min-w-[350px]">
+                <img
+                  src={`/images/${card.icon}.svg`}
+                  class="w-12 sm:w-14 shrink-0"
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                />
+                <div class="font-bold">
+                  <h3 class="text-1xl md:text-2xl uppercase text-secondary">
+                    {card.title}
+                  </h3>
+                  <p class="mt-2 text-sm md:text-base font-normal text-white/70">
+                    {card.text}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+
+    <div
+      data-reveal
+      class="flex flex-col justify-center items-center text-center gap-4 px-4"
+    >
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold uppercase">
+        ¡Dale! Mandame un mensaje y armemos algo copado.
+      </h2>
+      <img
+        src="/images/smiling-face-with-sunglasses.svg"
+        class="w-12 sm:w-14 motion-safe:animate-wiggle"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+      />
+    </div>
+  </div>
+
+  <style>
+    @keyframes marquee-scroll {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    .marquee {
+      animation: marquee-scroll 40s linear infinite;
+      will-change: transform;
+    }
+
+    .marquee:hover,
+    .marquee:focus-within {
+      animation-play-state: paused;
+    }
+
+    .marquee-card {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .marquee-card:hover {
+      transform: translateY(-6px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee {
+        animation: none;
+        /* Quieto, el w-max se sale de pantalla: pasa a grilla envuelta. */
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+      }
+
+      /* La copia sólo existe para que el loop no tenga costura. */
+      .marquee-set[aria-hidden="true"] {
+        display: none;
+      }
+
+      .marquee-set {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .marquee-card:hover {
+        transform: none;
+      }
+    }
+  </style>
+</section>

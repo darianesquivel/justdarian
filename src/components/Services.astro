@@ -1,0 +1,95 @@
+---
+import { services } from "../constants/services";
+import Tilt3D from "./Tilt3D.astro";
+---
+
+<section
+  id="services"
+  class="flex flex-col justify-center items-center bg-secondary w-full"
+  aria-labelledby="services-heading"
+>
+  <img src="/images/wavesarg.svg" alt="" aria-hidden="true" />
+  <div
+    class="flex flex-col items-center justify-center gap-6 px-4 py-6 text-white"
+  >
+    <div class="flex flex-col sm:flex-row gap-4 items-center text-center">
+      <h2
+        id="services-heading"
+        data-reveal
+        class="text-3xl sm:text-4xl md:text-5xl font-extrabold uppercase"
+      >
+        ¿En qué te puedo ayudar?
+      </h2>
+      <img
+        data-reveal
+        data-reveal-delay="100"
+        src="/images/rocket.svg"
+        class="w-10 sm:w-12 md:w-16 motion-safe:animate-wiggle"
+        alt=""
+        aria-hidden="true"
+      />
+    </div>
+
+    <div
+      class="flex flex-col lg:flex-row items-center justify-center flex-wrap gap-6"
+    >
+      <div class="flex flex-col w-full lg:w-[32rem]">
+        <div class="flex flex-col justify-center items-center gap-6">
+          <p
+            data-reveal="left"
+            class="text-xl sm:text-2xl md:text-3xl font-bold text-center"
+          >
+            Me especializo en crear sitios que
+            <span
+              class="bg-primary px-3 py-1 inline-block -rotate-2 rounded-lg transition-transform duration-300 hover:scale-105 hover:rotate-0 shadow-gray-900 shadow-lg"
+            >
+              impactan.
+            </span>
+          </p>
+          <p
+            data-reveal="left"
+            data-reveal-delay="150"
+            class="text-xl sm:text-2xl md:text-3xl font-bold text-center"
+          >
+            Tengas un emprendimiento, una startup o una empresa consolidada, te
+            ayudo a construir una presencia online sólida, profesional y que
+            genere <span
+              class="bg-primary px-3 py-1 inline-block rotate-2 rounded-lg transition-transform duration-300 hover:scale-105 hover:rotate-0 shadow-gray-900 shadow-lg"
+            >
+              resultados de verdad.
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div
+        class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-xl text-base sm:text-lg font-extrabold text-center py-6"
+      >
+        {
+          services.map((service, i) => (
+            <div data-reveal="zoom" data-reveal-delay={i * 100} class="h-full">
+              <Tilt3D max={9} class="rounded-2xl glow-border h-full">
+                <div class="flex items-center flex-col gap-2 glass p-6 rounded-2xl w-full h-full shadow-soft">
+                  <img
+                    src={`/images/${service.icon}.svg`}
+                    class="tilt-layer w-10 sm:w-12"
+                    style="--layer-z: 45px"
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                  />
+                  <h3 class="tilt-layer" style="--layer-z: 25px">
+                    {service.title}
+                  </h3>
+                  <p class="text-sm font-normal text-white/70">{service.text}</p>
+                </div>
+              </Tilt3D>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <img src="/images/wavesarg2.svg" alt="" aria-hidden="true" />
+</section>
