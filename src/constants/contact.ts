@@ -1,4 +1,4 @@
-export const PHONE = "5491121547438";
+export const PHONE = "5491177438910";
 export const EMAIL = "info@justdarian.com";
 export const GITHUB = "https://github.com/darianesquivel";
 export const LINKEDIN = "https://www.linkedin.com/in/darianesquivel/";

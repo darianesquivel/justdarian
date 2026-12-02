@@ -16,7 +16,7 @@ justdarian is the freelance web development service of Darian Esquivel. The site
 One person who designs and builds the whole thing, talks to the client directly by WhatsApp, delivers in weeks, and includes one year of technical support in a single payment. Domain, hosting and professional email are no longer part of the offer (removed 2026-11-30); never advertise them. No monthly development fee: the client owns the site.
 
 ## Operating Context
-- Contact: WhatsApp +54 9 11 2154-7438 (wa.me/5491121547438), info@justdarian.com, GitHub darianesquivel, LinkedIn darianesquivel.
+- Contact: WhatsApp +54 9 11 7743-8910 (wa.me/5491177438910), info@justdarian.com, GitHub darianesquivel, LinkedIn darianesquivel.
 - Payment: 50% to start, 50% on delivery. Single payment.
 - Post-launch modifications are quoted separately; technical support for problems is included for 12 months.
 - Works remotely with clients in any province or country.
