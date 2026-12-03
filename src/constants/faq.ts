@@ -14,7 +14,7 @@ export const faq = [
   },
   {
     q: "¿Tengo que pagar todos los meses?",
-    a: "No. Es un único pago por el desarrollo, y la web es tuya para siempre.",
+    a: "A mí no: es un único pago por el desarrollo. La única excepción son las tiendas en Tiendanube o Empretienda, que cobran su propio plan mensual. Ese plan lo pagás directo a la plataforma y no está incluido en mi precio.",
   },
   {
     q: "¿Las modificaciones están incluidas?",

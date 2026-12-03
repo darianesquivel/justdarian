@@ -6,7 +6,7 @@ export const whymecards = [
   },
   {
     title: "Pagás una vez y es tuya",
-    text: "Un único pago por el desarrollo, mitad al arrancar y mitad al entregar. Sin cuotas mensuales por tu web.",
+    text: "Un único pago por el desarrollo, mitad al arrancar y mitad al entregar. Sin cuotas mensuales por mi trabajo (en Tiendanube y Empretienda, el plan de la plataforma se paga aparte).",
   },
   {
     title: "12 meses de respaldo",

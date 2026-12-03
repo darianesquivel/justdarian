@@ -62,7 +62,7 @@ export const pricing: Plan[] = [
     priceArs: 300000,
     delivery: "1-2 semanas",
     features: [
-      "Plataforma Tiendanube (SaaS)",
+      "Plan mensual de Tiendanube aparte (lo pagás directo a la plataforma)",
       "Diseño responsive",
       "Medios de pago y envío básicos configurados",
       "Carga inicial de hasta 20 productos",
@@ -81,7 +81,7 @@ export const pricing: Plan[] = [
     priceArs: 300000,
     delivery: "1-2 semanas",
     features: [
-      "Plataforma Empretienda (SaaS)",
+      "Plan mensual de Empretienda aparte (lo pagás directo a la plataforma)",
       "Diseño responsive",
       "Medios de pago y envío básicos configurados",
       "Carga inicial de hasta 20 productos",
