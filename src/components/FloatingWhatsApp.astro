@@ -18,7 +18,7 @@ import Icon from "./Icon.astro";
   // Aparece al pasar el hero; se esconde en precios (tiene su propia barra y
   // ticket) y en el cierre, donde ya hay CTA grande.
   const btn = document.getElementById("floating-wa");
-  const watched = ["hero", "precios", "contacto"].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+  const watched = ["hero", "contacto"].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
   const visible = new Set<Element>();
 
   if (btn && "IntersectionObserver" in window) {

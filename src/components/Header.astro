@@ -4,10 +4,10 @@ import { xmas, xmasPercent } from "../constants/season";
 import Icon from "./Icon.astro";
 
 const links = [
-  { href: "#servicios", label: "Servicios" },
-  { href: "#proceso", label: "Cómo trabajo" },
-  { href: "#precios", label: "Precios" },
-  { href: "#faq", label: "Preguntas" },
+  { href: "#que-hago", label: "Qué hago" },
+  { href: "#ejemplos", label: "Ejemplos" },
+  { href: "#como-trabajo", label: "Cómo trabajo" },
+  { href: "#sobre-mi", label: "Sobre mí" },
 ];
 
 // Guirnalda: tramos de cable que cuelgan entre ganchos, con lamparitas tipo
@@ -44,7 +44,7 @@ const swags = Array.from({ length: SWAGS }, (_, s) => ({
 }));
 ---
 
-<header id="main-header" class="fixed inset-x-0 top-0 z-50">
+<header id="main-header" class="fixed inset-x-0 top-0 z-50 bg-ink">
   {
     xmas.active && (
       <a
@@ -79,7 +79,7 @@ const swags = Array.from({ length: SWAGS }, (_, s) => ({
         class="btn btn-pink !px-4 !py-2.5 text-sm"
       >
         <Icon name="whatsapp" class="size-4" />
-        <span>Escribime</span>
+        <span>Contame tu idea</span>
       </a>
 
       <button

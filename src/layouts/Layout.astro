@@ -7,7 +7,6 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import ScrollReveal from "../components/ScrollReveal.astro";
 import { EMAIL, GITHUB, LINKEDIN, PHONE } from "../constants/contact";
-import { pricing } from "../constants/pricing";
 import { xmas } from "../constants/season";
 import "../styles/global.css";
 
@@ -20,15 +19,13 @@ const { noindex = false } = Astro.props;
 const SITE = "https://www.justdarian.com";
 const canonical = new URL(Astro.url.pathname, SITE).href;
 
-const TITLE = "Diseño y desarrollo web a medida en Argentina | justdarian";
+const TITLE = "Software a medida para tu negocio | justdarian";
 const DESCRIPTION =
-  "Landing pages, webs corporativas, tiendas online y sistemas a medida. Un único pago, 50% al iniciar y 50% al entregar, con 1 año de soporte incluido. Armá tu presupuesto.";
+  "Webs, tiendas online, turnos, sistemas de gestión, apps y automatizaciones a medida. Me contás qué te complica el día y lo resuelvo. Argentina, trabajo remoto.";
 const OG_IMAGE = `${SITE}/images/og-image.png`;
 
 // Código de verificación de Google Search Console (meta tag). Vacío = no se renderiza.
 const GOOGLE_SITE_VERIFICATION = "";
-
-const prices = pricing.filter((p) => p.priceArs).map((p) => p.priceArs!);
 
 const businessSchema = {
   "@context": "https://schema.org",
@@ -42,28 +39,21 @@ const businessSchema = {
   telephone: `+${PHONE}`,
   areaServed: [{ "@type": "Country", name: "Argentina" }],
   address: { "@type": "PostalAddress", addressCountry: "AR" },
-  priceRange: `ARS ${Math.min(...prices).toLocaleString("es-AR")} - ARS ${Math.max(...prices).toLocaleString("es-AR")}`,
   founder: { "@type": "Person", name: "Darian Esquivel", sameAs: [LINKEDIN, GITHUB] },
   sameAs: [LINKEDIN, GITHUB],
   description:
-    "Diseño y desarrollo de landing pages, webs corporativas, tiendas online y sistemas a medida.",
+    "Software a medida para negocios: webs, tiendas online, turnos, sistemas de gestión, apps y automatizaciones.",
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Planes de desarrollo web",
-    itemListElement: pricing.map((p) => ({
-      "@type": "Offer",
-      itemOffered: { "@type": "Service", name: p.title, description: p.description },
-      ...(p.priceArs
-        ? {
-            priceSpecification: {
-              "@type": "PriceSpecification",
-              price: p.priceArs,
-              priceCurrency: "ARS",
-              minPrice: p.priceArs,
-            },
-          }
-        : {}),
-    })),
+    name: "Software a medida",
+    itemListElement: [
+      "Webs y landing pages",
+      "Tiendas online",
+      "Turnos y reservas online",
+      "Sistemas de gestión",
+      "Apps",
+      "Automatizaciones e integraciones",
+    ].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
   },
 };
 
@@ -110,7 +100,7 @@ const websiteSchema = {
     <meta property="og:image" content={OG_IMAGE} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="justdarian: diseño y desarrollo de webs que venden" />
+    <meta property="og:image:alt" content="justdarian: software a medida para tu negocio" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={TITLE} />

@@ -6,7 +6,7 @@
 //   `until`. Si alguien entra el 1/1 sin deploy nuevo, ve precios normales.
 //   Sin JS también se ven los precios normales.
 export const xmas = {
-  active: true,
+  active: false,
   /** Descuento sobre todos los planes con precio. */
   discount: 0.15,
   /** Fin de la oferta (hora Argentina). */
