@@ -13,14 +13,17 @@ import "../styles/global.css";
 interface Props {
   /** Páginas que no deben aparecer en Google (ej. 404). */
   noindex?: boolean;
+  title?: string;
+  description?: string;
 }
-const { noindex = false } = Astro.props;
+const { noindex = false, title, description } = Astro.props;
 
 const SITE = "https://www.justdarian.com";
 const canonical = new URL(Astro.url.pathname, SITE).href;
 
-const TITLE = "Software a medida para tu negocio | justdarian";
+const TITLE = title ?? "Software a medida para tu negocio | justdarian";
 const DESCRIPTION =
+  description ??
   "Webs, tiendas online, turnos, sistemas de gestión, apps y automatizaciones a medida. Me contás qué te complica el día y lo resuelvo. Argentina, trabajo remoto.";
 const OG_IMAGE = `${SITE}/images/og-image.png`;
 

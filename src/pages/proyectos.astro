@@ -1,0 +1,195 @@
+---
+// Lista completa de proyectos. Se arma sola desde src/constants/projects.ts.
+import { waLink } from "../constants/contact";
+import { projects } from "../constants/projects";
+import Layout from "../layouts/Layout.astro";
+const wa = waLink("¡Hola Darian! Vi tus proyectos y te cuento mi idea:");
+const host = (u: string) => new URL(u).hostname.replace("www.", "");
+---
+
+<Layout
+  title="Proyectos | justdarian"
+  description="Webs, tiendas y apps que hice y están funcionando: Repnora, Festoria, Ally Tackle y más."
+>
+  <div class="pp">
+    <div class="pp-wrap">
+      <a class="pp-back" href="/">← Inicio</a>
+      <h1>Cosas que <mark>ya hice.</mark></h1>
+      <p class="pp-lead">Todas están publicadas y funcionando. Entrá y probalas.</p>
+
+      <ol class="pp-list">
+        {
+          projects.map((p, i) => (
+            <li>
+              <a href={p.url} target="_blank" rel="noopener noreferrer">
+                <span class="n">{String(i + 1).padStart(2, "0")}</span>
+                <span class="t">
+                  <small>{p.type}</small>
+                  <b>{p.name}</b>
+                  <span class="s">{p.summary}</span>
+                  <span class="go">{host(p.url)} ↗</span>
+                </span>
+                <img src={p.image} alt={`Captura de ${p.name}`} width="1400" height="700" loading={i < 2 ? "eager" : "lazy"} />
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="pp-cta">
+        <h2>¿El próximo es el tuyo?</h2>
+        <a class="pp-btn" href={wa} target="_blank" rel="noopener noreferrer">Contame tu idea</a>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .pp {
+    --ink: #231f20;
+    --mut: #6f6468;
+    --line: rgba(35, 31, 32, 0.12);
+    background: var(--color-paper);
+    color: var(--ink);
+    padding: calc(5rem + clamp(32px, 6vw, 72px)) 0 12px;
+  }
+  .pp-wrap {
+    width: min(1040px, 100% - 40px);
+    margin-inline: auto;
+  }
+  .pp-back {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--mut);
+  }
+  h1 {
+    position: relative;
+    isolation: isolate;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    font-size: clamp(2.6rem, 7vw, 4.8rem);
+    margin-top: 18px;
+  }
+  mark {
+    position: relative;
+    z-index: -1;
+    color: inherit;
+    background: var(--color-pink);
+    border-radius: 0.18em;
+    padding: 0 0.14em;
+    margin: 0 -0.06em;
+  }
+  .pp-lead {
+    color: var(--mut);
+    font-size: 1.15rem;
+    font-weight: 500;
+    margin-top: 18px;
+  }
+  .pp-list {
+    margin-top: clamp(36px, 6vw, 64px);
+    border-top: 1px solid var(--line);
+  }
+  .pp-list li {
+    border-bottom: 1px solid var(--line);
+  }
+  .pp-list a {
+    display: grid;
+    grid-template-columns: 3.2rem 1fr 300px;
+    gap: 24px;
+    align-items: center;
+    padding: 26px 0;
+  }
+  .n {
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--color-pink-deep);
+    letter-spacing: 0.06em;
+    align-self: start;
+    padding-top: 6px;
+  }
+  .t small {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mut);
+  }
+  .t b {
+    display: block;
+    font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    margin: 4px 0 8px;
+  }
+  .s {
+    display: block;
+    color: var(--mut);
+    max-width: 34em;
+  }
+  .go {
+    display: inline-block;
+    margin-top: 12px;
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+  .pp-list img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2/1;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 14px;
+    box-shadow: 0 0 0 1px var(--line);
+    transition:
+      transform 0.45s var(--ease-out-expo),
+      box-shadow 0.45s var(--ease-out-expo);
+  }
+  .pp-list a:hover img {
+    transform: rotate(-2deg) scale(1.04);
+    box-shadow:
+      0 24px 40px -24px rgba(35, 31, 32, 0.5),
+      0 0 0 1px var(--line);
+  }
+  .pp-list a:hover b {
+    text-decoration: underline;
+    text-decoration-color: var(--color-pink-deep);
+    text-decoration-thickness: 0.12em;
+    text-underline-offset: 0.12em;
+  }
+  .pp-cta {
+    margin-top: clamp(48px, 7vw, 80px);
+    background: var(--color-pink);
+    border-radius: 36px;
+    padding: clamp(32px, 5vw, 56px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .pp-cta h2 {
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.05;
+  }
+  .pp-btn {
+    background: var(--ink);
+    color: #fff;
+    font-weight: 700;
+    padding: 15px 26px;
+    border-radius: 999px;
+  }
+  @media (max-width: 720px) {
+    .pp-list a {
+      grid-template-columns: 2.2rem 1fr;
+      gap: 14px;
+    }
+    .pp-list img {
+      grid-column: 2;
+    }
+  }
+</style>

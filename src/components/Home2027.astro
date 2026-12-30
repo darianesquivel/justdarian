@@ -4,6 +4,9 @@
 import { waLink } from "../constants/contact";
 import { projects } from "../constants/projects";
 const wa = waLink("¡Hola Darian! Te cuento mi idea:");
+// Abanico de la home: hasta 3 proyectos, el primero de la lista va al centro.
+const top = projects.slice(0, 3);
+const hand = top.length === 3 ? [top[1], top[0], top[2]] : top;
 ---
 
 <div class="jd27">
@@ -112,14 +115,18 @@ const wa = waLink("¡Hola Darian! Te cuento mi idea:");
 
 {
   projects.length > 0 && (
-    <section id="proyectos" style="padding-top:0"><div class="wrap">
-      <div class="head"><div><div class="kick">Proyectos</div><h2 class="rv">Cosas que <mark class="hl">ya hice.</mark></h2></div>
-      <p class="lead rv" style="max-width:26em">Están publicados y funcionando. Entrá y probalos.</p></div>
-      <div class="proj">
-        {projects.map((p) => (
-          <a class="pj rv" href={p.url} target="_blank" rel="noopener noreferrer">
+    <section id="proyectos" style="padding-top:0"><div class="wrap fanwrap">
+      <div>
+        <div class="kick">Proyectos</div>
+        <h2 class="rv">Cosas que <mark class="hl">ya hice.</mark></h2>
+        <p class="lead rv" style="margin:20px 0 28px">Están publicadas y funcionando. Tocá una para verla.</p>
+        <a class="b27 gh rv" href="/proyectos">Ver todos los proyectos →</a>
+      </div>
+      <div class="fan rv">
+        {hand.map((p) => (
+          <a class="fc" href={p.url} target="_blank" rel="noopener noreferrer">
             <img src={p.image} alt={`Captura de ${p.name}`} width="1400" height="700" loading="lazy" />
-            <div class="in"><small>{p.type}</small><h3>{p.name}</h3><p>{p.summary}</p><span class="go">{new URL(p.url).hostname.replace("www.", "")} ↗</span></div>
+            <b>{p.name}</b><small>{p.type}</small>
           </a>
         ))}
       </div>
@@ -310,9 +317,17 @@ section{padding:clamp(72px,10vw,130px) 0;position:relative}
 .pj .shot{aspect-ratio:16/10;background:repeating-linear-gradient(135deg,var(--soft) 0 14px,var(--paper) 14px 28px);display:grid;place-items:center;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-align:center;padding:20px}
 .pj .in{padding:22px 24px 24px}.pj small{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.7rem;color:var(--mut)}
 .pj p{color:var(--mut);font-size:.95rem;margin-top:8px}
-.pj{display:block;transition:transform .35s var(--e),box-shadow .35s var(--e)}.pj:hover{transform:translateY(-5px);box-shadow:0 30px 50px -34px rgba(35,31,32,.4),0 0 0 1px var(--line)}
-.pj img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
-.pj h3{margin-top:6px}.pj .go{display:inline-block;margin-top:14px;font-weight:700;font-size:.9rem}
+.fanwrap{display:grid;grid-template-columns:.72fr 1.28fr;gap:30px;align-items:center}
+.fan{position:relative;height:400px;--w:320px;--x:170px;--a:11deg}
+.fc{position:absolute;left:50%;bottom:44px;width:var(--w);margin-left:calc(var(--w)/-2);background:#fff;border-radius:22px;padding:10px 10px 16px;box-shadow:0 30px 50px -28px rgba(35,31,32,.45),0 0 0 1px var(--line);transform:translate(var(--tx,0),var(--ty,0)) rotate(var(--r,0deg));transform-origin:50% 100%;transition:transform .45s var(--e),box-shadow .45s var(--e);z-index:2}
+.fc:first-child{--tx:calc(var(--x)*-1);--ty:26px;--r:calc(var(--a)*-1);z-index:1}
+.fc:last-child{--tx:var(--x);--ty:26px;--r:var(--a);z-index:1}
+.fc:only-child,.fc:nth-child(2){--tx:0px;--ty:0px;--r:0deg;z-index:2}
+.fc:hover,.fc:focus-visible{transform:translate(var(--tx,0),calc(var(--ty,0px) - 30px)) rotate(0deg) scale(1.04);z-index:5;box-shadow:0 40px 60px -28px rgba(35,31,32,.55),0 0 0 1px var(--line)}
+.fc img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:top;border-radius:13px;box-shadow:0 0 0 1px var(--line)}
+.fc b{display:block;font-size:1.12rem;letter-spacing:-.025em;margin:13px 6px 1px}.fc small{display:block;margin:0 6px;color:var(--mut);font-size:.8rem;font-weight:600}
+@media(max-width:1000px){.fanwrap{grid-template-columns:1fr}.fan{height:330px}}
+@media(max-width:700px){.fan{height:236px;margin-top:8px;--w:200px;--x:76px;--a:9deg}.fc{border-radius:16px;padding:7px 7px 12px;bottom:36px}.fc img{border-radius:10px}.fc b{font-size:.92rem;margin:9px 4px 0}.fc small{font-size:.66rem;margin:0 4px}}
 @media(max-width:720px){.proj{grid-template-columns:1fr}}
 
 /* sobre mi */
