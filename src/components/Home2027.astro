@@ -2,6 +2,7 @@
 // Home 2027: "software a medida". Reemplaza Hero, Services, Process, Pricing, Proof, Whyme, FAQ y Contact.
 // Sin precios. Las pantallas de producto son ejemplos ilustrativos y están etiquetadas como tales.
 import { waLink } from "../constants/contact";
+import { projects } from "../constants/projects";
 const wa = waLink("¡Hola Darian! Te cuento mi idea:");
 ---
 
@@ -108,6 +109,23 @@ const wa = waLink("¡Hola Darian! Te cuento mi idea:");
     <div class="rv"><h3>Lo publicamos</h3><p>Queda funcionando y te explico cómo usarlo. Tenés 12 meses de soporte técnico ante cualquier inconveniente.</p></div>
   </div>
 </div></section>
+
+{
+  projects.length > 0 && (
+    <section id="proyectos" style="padding-top:0"><div class="wrap">
+      <div class="head"><div><div class="kick">Proyectos</div><h2 class="rv">Cosas que <mark class="hl">ya hice.</mark></h2></div>
+      <p class="lead rv" style="max-width:26em">Están publicados y funcionando. Entrá y probalos.</p></div>
+      <div class="proj">
+        {projects.map((p) => (
+          <a class="pj rv" href={p.url} target="_blank" rel="noopener noreferrer">
+            <img src={p.image} alt={`Captura de ${p.name}`} width="1400" height="700" loading="lazy" />
+            <div class="in"><small>{p.type}</small><h3>{p.name}</h3><p>{p.summary}</p><span class="go">{new URL(p.url).hostname.replace("www.", "")} ↗</span></div>
+          </a>
+        ))}
+      </div>
+    </div></section>
+  )
+}
 
 <section id="sobre-mi" style="padding-top:0"><div class="wrap about">
   <div class="pic rv"><img src="/images/avatar/wave.webp" alt="Avatar de Darian saludando" loading="lazy" /></div>
@@ -289,6 +307,9 @@ section{padding:clamp(72px,10vw,130px) 0;position:relative}
 .pj .shot{aspect-ratio:16/10;background:repeating-linear-gradient(135deg,var(--soft) 0 14px,var(--paper) 14px 28px);display:grid;place-items:center;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-align:center;padding:20px}
 .pj .in{padding:22px 24px 24px}.pj small{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.7rem;color:var(--mut)}
 .pj p{color:var(--mut);font-size:.95rem;margin-top:8px}
+.pj{display:block;transition:transform .35s var(--e),box-shadow .35s var(--e)}.pj:hover{transform:translateY(-5px);box-shadow:0 30px 50px -34px rgba(35,31,32,.4),0 0 0 1px var(--line)}
+.pj img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.pj h3{margin-top:6px}.pj .go{display:inline-block;margin-top:14px;font-weight:700;font-size:.9rem}
 @media(max-width:720px){.proj{grid-template-columns:1fr}}
 
 /* sobre mi */
